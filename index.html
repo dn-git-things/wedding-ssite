@@ -237,8 +237,8 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
  <h2>Bulk invitations <em>(sneh-swajan list)</em></h2>
  <label class="f"><span>Naam – ek line mein ek naam</span><textarea id="bulkNames" style="min-height:110px" placeholder="જયેશભાઈ પટેલ&#10;Ramesh Mehta&#10;..."></textarea></label>
  <label style="display:flex;gap:7px;align-items:center;font-size:12px;margin:8px 0"><input type="checkbox" id="bulkOnly" style="width:auto"> Sirf naam wale page (baki common pages dobara nahi)</label>
- <div class="row"><button class="pri" id="bulkGo" type="button">⚡ Sabki individual copy – ek click</button></div>
- <p class="hint" id="bulkSt">Har naam ki alag copy ek hi PDF mein ek ke baad ek banegi (pehle naam ke saare pages, phir doosre ke…).</p>
+ <div class="row"><button class="pri" id="bulkGo" type="button">⚡ Sabke pages ek hi PDF mein</button><button class="pri" id="bulkSep" type="button">📄 Har naam ki alag PDF</button></div>
+ <p class="hint" id="bulkSt">Alag PDF: har naam ke liye print window khulegi, file ka naam sirf guest ka naam hoga (Gujarati mode mein Gujarati, English mode mein English) – pehle se bhara hoga – bas Save dabate jao. Ek-hi-PDF wale button se sab ek file mein aayenge.</p>
 </div>
 <div class="row"><button class="pri" id="pr">Download / Print PDF</button><button class="sec" id="rs">Clear</button></div>
 <p class="hint">PDF: button dabate hi A4 Landscape, no margin aur background graphics apne aap set ho jate hain – bas print window mein <b>Destination → Save as PDF</b> chunein. (Ctrl+P bhi yahi karta hai.)</p>
@@ -669,7 +669,7 @@ function postPrint(d,w){
   let p='';for(let i=0;i<Math.ceil(wd/1.7);i++)p+=`M${(i*1.7).toFixed(2)} 1.7a.85 .85 0 0 1 1.7 0z`;
   s.dataset.v=1;s.style.background='none';s.innerHTML=`<svg viewBox="0 0 ${wd.toFixed(3)} 1.7" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:hidden"><path d="${p}" style="fill:var(--pn)"/></svg>`});
  d.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children].forEach(c=>c.style.zoom='');while(n.scrollHeight>n.clientHeight+1&&f>.66){f-=.03;[...n.children].forEach(c=>c.style.zoom=f)}})}
-async function sendToPrinter(nodes,title){
+async function sendToPrinter(nodes,title,wait){
  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n'),defs=document.querySelector('svg[width="0"]').outerHTML;
  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+(FONT_HREF?'<link rel="stylesheet" href="'+FONT_HREF+'">':'')+'<style>'+css+'\n'+PRINT_CSS+'</style></head><body>'+defs+'<svg width="0" height="0" style="position:absolute"><defs>'+LAT_G+'</defs></svg>'+nodes.map(n=>n.outerHTML).join('')+'</body></html>';
  const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-10000px;top:0;width:1123px;height:794px;border:0';
@@ -681,10 +681,12 @@ async function sendToPrinter(nodes,title){
  for(let i=0;i<14;i++){await sleep(150);if(d.fonts.status==='loaded'&&i>=1)break}
  postPrint(d,w);await sleep(150);
  const old=document.title;document.title=title;
- const done=()=>{document.title=old;setTimeout(()=>f.remove(),800)};
+ let fin;const fp=new Promise(r=>fin=r);
+ const done=()=>{document.title=old;setTimeout(()=>f.remove(),800);fin()};
  w.addEventListener('afterprint',done);setTimeout(()=>{if(f.isConnected)done()},600000);
- w.focus();w.print()}
-async function settle(){for(let i=0;i<60&&pend;i++)await sleep(150);try{await document.fonts.ready}catch(e){}render();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}
+ w.focus();w.print();
+ if(wait){await fp;await sleep(700)}}
+async function settle(){try{await document.fonts.ready}catch(e){}render();for(let i=0;i<120&&pend;i++)await sleep(150);render();try{await document.fonts.ready}catch(e){}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}
 let printing=false;
 async function printCurrent(){
  if(printing)return;printing=true;const bs=[$('pr'),$('pr2')],o=bs.map(b=>b.textContent);bs.forEach(b=>b.textContent='Preparing…');
@@ -696,22 +698,67 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&
 /* bulk: one copy per name */
 try{$('bulkNames').value=localStorage.getItem('dn-bulk-names')||''}catch(e){}
 $('bulkNames').addEventListener('input',()=>{try{localStorage.setItem('dn-bulk-names',$('bulkNames').value)}catch(e){}});
+/* Gujarati prefetch: pehle saare shabd Google se Gujarati mein le aao, tab page banao */
+async function prefetchGu(names){
+ const ws=[...new Set(names.flatMap(n=>(n.match(/[A-Za-z]+/g)||[]).map(w=>w.toLowerCase())))];
+ let bad=[];
+ for(let t=0;t<2;t++){
+  for(let i=0;i<200&&pend;i++)await sleep(150);
+  ws.forEach(need);
+  for(let i=0;i<200&&pend;i++)await sleep(150);
+  bad=ws.filter(k=>!C[k]);
+  if(!bad.length)break;
+  if(t===0)bad.forEach(k=>{delete C[k]});
+ }
+ return bad}
+async function buildSets(names,st,btn){
+ st.textContent='Naam Gujarati mein badle ja rahe hain…';
+ const bad=await prefetchGu(names);
+ if(bad.length&&!confirm('Ye shabd Gujarati nahi ho paye (internet check karein): '+bad.join(', ')+'\n\nPhir bhi English naam ke saath aage badhein?'))throw new Error('cancelled');
+ const sets=[];
+ for(let i=0;i<names.length;i++){st.textContent='Ban raha hai '+(i+1)+'/'+names.length+' – '+names[i];btn.textContent='⏳ '+(i+1)+'/'+names.length;$('guest').value=names[i];await settle();sets.push(snapPages())}
+ return sets}
+const pageIdx=sets=>{let idx=sets[0].map((_,p)=>p);
+ if($('bulkOnly').checked){const df=idx.filter(p=>sets.some(x=>x[p].innerHTML!==sets[0][p].innerHTML));if(df.length)idx=df}
+ return idx};
+const getNames=()=>$('bulkNames').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+/* 1) sabke pages ek hi PDF mein */
 $('bulkGo').onclick=async()=>{
  if(printing)return;
- const names=$('bulkNames').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const names=getNames();
  if(!names.length){alert('Pehle naam daalein – ek line mein ek naam.');return}
- printing=true;const btn=$('bulkGo'),o=btn.textContent,st=$('bulkSt'),keep=$('guest').value;btn.disabled=true;
+ printing=true;const btn=$('bulkGo'),o=btn.textContent,st=$('bulkSt'),keep=$('guest').value;btn.disabled=true;$('bulkSep').disabled=true;
  try{
-  const sets=[];
-  for(let i=0;i<names.length;i++){st.textContent='Ban raha hai '+(i+1)+'/'+names.length+' – '+names[i];btn.textContent='⏳ '+(i+1)+'/'+names.length;$('guest').value=names[i];await settle();sets.push(snapPages())}
+  const sets=await buildSets(names,st,btn);
   $('guest').value=keep;await settle();
-  let idx=sets[0].map((_,p)=>p);
-  if($('bulkOnly').checked){const df=idx.filter(p=>sets.some(x=>x[p].innerHTML!==sets[0][p].innerHTML));if(df.length)idx=df}
-  const out=[];sets.forEach(x=>idx.forEach(p=>out.push(x[p])));
+  const idx=pageIdx(sets),out=[];sets.forEach(x=>idx.forEach(p=>out.push(x[p])));
   st.textContent=names.length+' naam · '+out.length+' page – print window mein Save as PDF chunein.';
   await sendToPrinter(out,'Invitations ('+names.length+' guests)');
- }catch(e){alert('Bulk PDF nahi ban paya: '+e.message)}
- finally{$('guest').value=keep;render();btn.disabled=false;btn.textContent=o;printing=false}};
+ }catch(e){if(e.message!=='cancelled')alert('Bulk PDF nahi ban paya: '+e.message)}
+ finally{$('guest').value=keep;render();btn.disabled=false;$('bulkSep').disabled=false;btn.textContent=o;printing=false}};
+/* 2) har naam ki alag PDF – file name: “સ્નેહી સ્વજન <ગુજરાતી નામ>.pdf” */
+let stopSep=false;
+$('bulkSep').onclick=async()=>{
+ const btn=$('bulkSep');
+ if(printing){if(btn.dataset.run){stopSep=true;btn.textContent='Rok raha hai…'}return}
+ const names=getNames();
+ if(!names.length){alert('Pehle naam daalein – ek line mein ek naam.');return}
+ printing=true;stopSep=false;btn.dataset.run=1;const o=btn.textContent,st=$('bulkSt'),keep=$('guest').value;$('bulkGo').disabled=true;
+ try{
+  const sets=await buildSets(names,st,btn);
+  $('guest').value=keep;await settle();
+  const idx=pageIdx(sets),used={};
+  for(let i=0;i<names.length;i++){
+   if(stopSep)break;
+   let t=(S.lang==='gu'?gu(names[i]):names[i]).replace(/[\\\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim();
+   used[t]=(used[t]||0)+1;if(used[t]>1)t+=' ('+used[t]+')';
+   btn.textContent='⏹ Rokein ('+(i+1)+'/'+names.length+')';
+   st.textContent=(i+1)+'/'+names.length+' – '+t+'.pdf  → print window mein Save dabayein (naam pehle se bhara hoga)';
+   await sendToPrinter(idx.map(p=>sets[i][p]),t,true);
+  }
+  st.textContent=stopSep?'Roka gaya.':'Sabhi '+names.length+' PDF ho gayi.';
+ }catch(e){if(e.message!=='cancelled')alert('PDF nahi ban paya: '+e.message)}
+ finally{$('guest').value=keep;render();$('bulkGo').disabled=false;btn.textContent=o;delete btn.dataset.run;printing=false}};
 $('rs').onclick=()=>{['guest','bt'].forEach(i=>$(i).value='');render()};
 /* ===== Save / restore / reset / backup ===== */
 const SKEY='dn-wedding-studio:v1';
