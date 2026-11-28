@@ -141,6 +141,42 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
 .lat{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 @media(min-width:901px){.pv{max-height:calc(100vh - 130px)}}
 @media print{#pr2wrap,#bulkBox{display:none!important}.pp{background:var(--pat)!important}.pp.plain{background:var(--pn)!important}}
+
+/* ===== v8: Envelope / Cover ===== */
+.pv.off{height:0!important;max-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;visibility:hidden}
+.ew{container-type:inline-size;width:100%;max-width:760px;margin:0 auto 10px}
+.ep{position:relative;width:100%;font-size:1cqw;line-height:1.4;overflow:hidden;color:var(--ink);text-align:center;font-family:'Noto Serif Gujarati','Playfair Display',serif;background:var(--pat);box-shadow:0 .5em 1.5em #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.elat{position:absolute;left:0;top:0;width:100%;height:100%}
+.epn{position:absolute;inset:3.2em;background:var(--pn);border-radius:1.2em}
+.epn .eb{position:absolute;inset:.9em;border:.16em dashed var(--g1);border-radius:.7em;opacity:.85;pointer-events:none}
+.ecn{position:absolute;width:4.6em;height:4.6em;color:var(--g1);opacity:.9}
+.eic{position:absolute;inset:2.6em 3.6em}
+.efit{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:1em}
+.erA{display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:start;gap:1em;flex:none}
+.eg{display:flex;flex-direction:column;align-items:center}
+.eg small{font-size:1.2em;font-weight:700;color:var(--hd);line-height:1.25;margin-top:.3em}
+.e-c{display:flex;flex-direction:column;align-items:center;gap:.2em}
+.e-t{font:400 6.4em/1.1 'Great Vibes','Noto Serif Gujarati',cursive}
+.ep.gu .e-t{font:700 4.6em/1.25 'Noto Serif Gujarati',serif}
+.e-n{font:700 3.2em/1.2 'Playfair Display','Noto Serif Gujarati',serif;color:var(--hd)}
+.e-n small{font-size:.4em;font-family:'Noto Serif Gujarati',serif;color:var(--hd);-webkit-text-fill-color:var(--hd)}
+.e-amp{font:1.1em/1 'Great Vibes',cursive;color:var(--hd);margin:0 .15em}
+.e-c .hr{width:96%}.e-c .hr b{font-size:1.9em;white-space:nowrap}
+.erB{display:grid;grid-template-columns:1fr 64% 1fr;align-items:center;justify-items:center;flex:1 0 auto;gap:1em}
+.e-to{width:100%;border:.3em solid var(--hd);border-radius:1.3em;padding:.7em 2em .9em;text-align:left}
+.e-to .tt{font:700 2em/1.15 'Playfair Display',serif;color:var(--hd)}
+.e-ln{font-size:1.85em;line-height:1.5;min-height:1.5em;border-bottom:.07em solid var(--g1);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.e-ln u{text-decoration:none;font-weight:700}
+.e-stamp{width:10em;height:11.5em;border:.2em dashed var(--g1);border-radius:.4em;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.8em .3em;font-size:1em;color:var(--hd)}
+.e-stamp b{font:700 1.15em 'DM Sans',sans-serif;letter-spacing:.12em}.e-stamp span{opacity:.7;font-size:1.2em}
+.erC{display:grid;grid-template-columns:1.3fr 1fr;gap:2em;align-items:end;flex:none}
+.e-nm{position:relative;border:.28em solid var(--hd);border-radius:.8em;padding:2.4em 1.6em .9em;text-align:center}
+.e-nm .pill{position:absolute;left:50%;top:-1.9em;transform:translateX(-50%);background:var(--hd);color:var(--pn);font:700 2em/1 'Noto Serif Gujarati','DM Sans',sans-serif;padding:.45em 1.6em;border-radius:2em;white-space:nowrap}
+.e-nm .n1{font-weight:700;font-size:2em;line-height:1.3;color:var(--hd)}
+.e-nm .n2{font-size:1.5em;line-height:1.4}.e-nm .n3{font-size:1.6em;line-height:1.5;margin-top:.15em}
+.e-bar{display:flex;align-items:flex-end;justify-content:center;gap:.4em;padding-bottom:.4em}
+.e-bar svg{display:block}
+#envBlock .row .ch{padding:7px 9px;font-size:12px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lo" viewBox="0 0 60 20"><g fill="currentColor"><path d="M30 1C35 6 35 13 30 19C25 13 25 6 30 1z"/><path d="M30 19C22 18 17 12 15 5C23 6 28 11 30 19z"/><path d="M30 19C38 18 43 12 45 5C37 6 32 11 30 19z"/><path d="M30 19C18 20 8 15 3 8C13 7 24 11 30 19z"/><path d="M30 19C42 20 52 15 57 8C47 7 36 11 30 19z"/></g></symbol>
@@ -181,6 +217,21 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
 <label class="f"><span>ટહુકો (text)</span><textarea id="th" style="min-height:60px">અમારા કાકા-કાકી, ફઈ-ફુવા, મામા-મામી – સૌ લગ્નમાં જરૂર આવજો, તમારા આગમનથી અમારો પ્રસંગ મહેકી ઉઠશે…</textarea></label>
 <label class="f"><span>ટહુકો (names)</span><input id="tn" value="વિરાટ, યોગેશ્ર્વરી, હીર, શ્રીજી, જીત"></label>
 </div></div><button class="sec" id="sw" type="button" style="margin-top:8px;width:100%">⇅ Swap Bride / Groom order</button></div>
+<div class="blk" id="envBlock"><h2>Cover / Envelope<em id="envDim"></em></h2>
+<div class="row" id="envSzc"><button class="ch on" data-v="auto">Auto-fit</button><button class="ch" data-v="c4">C4 324×229</button><button class="ch" data-v="c5">C5 229×162</button><button class="ch" data-v="sq">Square 240</button><button class="ch" data-v="custom">Custom</button></div>
+<div class="g2" style="margin-top:8px"><label class="f"><span>Width (mm)</span><input id="envW" type="number" value="324" min="120" max="600"></label><label class="f"><span>Height (mm)</span><input id="envH" type="number" value="229" min="90" max="600"></label></div>
+<h2 style="margin-top:10px">Kankotri size (cover isi ke hisab se fit)</h2>
+<div class="row" id="cardFmtc"><button class="ch on" data-v="a4">A4 flat 297×210</button><button class="ch" data-v="a5">A4 fold → A5 210×148.5</button></div>
+<p class="hint" id="envFit"></p>
+<div class="g2">
+<label class="f w"><span>To – is guest ka address (ek line = ek line, max 3; khali = haath se likhne ki lines)</span><textarea id="gaddr" style="min-height:60px"></textarea></label>
+<label class="f w"><span>Cover title</span><input id="etitle" value="શુભ વિવાહ"></label>
+<label class="f w"><span>નિવાસ સ્થાન (nimantrak ka ghar) – cover + kankotri dono me</span><textarea id="nvas" style="min-height:74px">મયુર દર્શન, સબ પ્લોટ નં. ૧૩/૫, ઓમ રેસિડેન્સી, કોપર સિટી રોડ, માધવ બાગ-૧ ની પાછળ, આકાશ પબ્લિક સ્કૂલ પાસે, દ્વારકેશ-૪, જામનગર - ૩૬૧૦૦૪</textarea></label>
+</div>
+<h2 style="margin-top:10px">PDF export</h2>
+<div class="row" id="envIncc"><button class="ch on" data-v="1">Cover + Kankotri</button><button class="ch" data-v="0">Sirf Kankotri</button></div>
+<div class="row" style="margin-top:6px"><button class="sec" id="envPdf" type="button" style="flex:1">✉ Sirf cover PDF</button></div>
+<p class="hint">Cover PDF ka page-size exact envelope size hota hai (A4 se alag). Print me <b>Scale 100%</b> rakhein. Bulk me naam ke baad <b>|</b> laga kar address likho: <i>Ramesh Mehta | Rajkot ; Gujarat</i> (lines <b>;</b> se alag).</p></div>
 <div class="blk"><details><summary>All card texts <em style="text-transform:none;letter-spacing:0">(har line edit karo)</em></summary><p class="hint">Heading, message, date, venue, mobile, labels – sab yahan se badlo. Language badalne par default text auto badal jayega. <b>{mv}</b> = upar ka મહા/વદ box.</p><div class="g2" id="xt" style="margin-top:8px"></div><button class="sec" id="rs2" type="button" style="margin-top:8px;width:100%">↺ Reset all texts to default</button></details></div>
 <div id="elementEditor" aria-label="Selected element editor">
  <div class="ee-head"><b>✥ Selected element</b><span id="selectedName" class="hint">Preview mein kisi text/block par click karein</span></div>
@@ -235,20 +286,21 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
 
 <div class="blk nosave" id="bulkBox" style="margin-top:12px">
  <h2>Bulk invitations <em>(sneh-swajan list)</em></h2>
- <label class="f"><span>Naam – ek line mein ek naam</span><textarea id="bulkNames" style="min-height:110px" placeholder="જયેશભાઈ પટેલ&#10;Ramesh Mehta&#10;..."></textarea></label>
+ <label class="f"><span>Naam – ek line mein ek naam</span><textarea id="bulkNames" style="min-height:110px" placeholder="જયેશભાઈ પટેલ | શિવા ; તા. ભાણવડ ; જિ. જામનગર&#10;Ramesh Mehta | Rajkot ; Gujarat&#10;Sirf naam bhi chalega"></textarea></label>
  <label style="display:flex;gap:7px;align-items:center;font-size:12px;margin:8px 0"><input type="checkbox" id="bulkOnly" style="width:auto"> Sirf naam wale page (baki common pages dobara nahi)</label>
+ <label style="display:flex;gap:7px;align-items:center;font-size:12px;margin:0 0 8px"><input type="checkbox" id="envOnly" style="width:auto"> Sirf cover (envelope) pages – address label bulk</label>
  <div class="row"><button class="pri" id="bulkGo" type="button">⚡ Sabke pages ek hi PDF mein</button><button class="pri" id="bulkSep" type="button">📄 Har naam ki alag PDF</button></div>
  <p class="hint" id="bulkSt">Alag PDF: har naam ke liye print window khulegi, file ka naam sirf guest ka naam hoga (Gujarati mode mein Gujarati, English mode mein English) – pehle se bhara hoga – bas Save dabate jao. Ek-hi-PDF wale button se sab ek file mein aayenge.</p>
 </div>
 <div class="row"><button class="pri" id="pr">Download / Print PDF</button><button class="sec" id="rs">Clear</button></div>
 <p class="hint">PDF: button dabate hi A4 Landscape, no margin aur background graphics apne aap set ho jate hain – bas print window mein <b>Destination → Save as PDF</b> chunein. (Ctrl+P bhi yahi karta hai.)</p>
 </section>
-<section class="right"><div class="pgs" id="pgs"></div><button class="sec" id="zm" type="button">🔍 Zoom preview</button><div class="pv" id="pv"></div><div class="row" id="pr2wrap" style="margin-top:8px"><button class="pri" id="pr2" type="button">⬇ Download / Print PDF</button></div></section>
+<section class="right"><div class="pgs" id="pgs"></div><button class="sec" id="zm" type="button">🔍 Zoom preview</button><div class="pv" id="pv"></div><div class="pv off" id="envPv"></div><div class="row" id="pr2wrap" style="margin-top:8px"><button class="pri" id="pr2" type="button">⬇ Download / Print PDF</button></div></section>
 </div>
 <div id="saveFab" class="nosave"><button class="pri" id="svFab" type="button">💾 Save</button><span id="svSt">Not saved yet</span></div>
 <script>
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const S={type:'one',ly:0,col:0,lang:'gu',swap:false,pg:0};
+const S={type:'one',ly:0,col:0,lang:'gu',swap:false,pg:0,env:false,envSz:'auto',cardFmt:'a4',envInc:'1'};
 const elementState={};let selectedElement=null,dragState=null;
 const elementKey=(page,index)=>page+':'+index;
 /* name,pat,pl,pn,ink,hd,g1,g2,ac,tt */
@@ -293,6 +345,8 @@ const FD=[["gan", "Ganesh line", "॥ શ્રી ગણેશાય નમઃ 
 Object.keys(EN).forEach(i=>DEF[i]={gu:$(i).value,en:EN[i]});
 $('xt').innerHTML=FD.map(f=>`<label class="f${TAS.includes(f[0])?' w':''}"><span>${f[1]}</span>${TAS.includes(f[0])?`<textarea id="x_${f[0]}"></textarea>`:`<input id="x_${f[0]}">`}</label>`).join('');
 FD.forEach(f=>DEF['x_'+f[0]]={gu:f[2],en:f[3]});
+DEF.etitle={gu:'શુભ વિવાહ',en:'Shubh Vivah'};
+DEF.nvas={gu:'મયુર દર્શન, સબ પ્લોટ નં. ૧૩/૫, ઓમ રેસિડેન્સી, કોપર સિટી રોડ, માધવ બાગ-૧ ની પાછળ, આકાશ પબ્લિક સ્કૂલ પાસે, દ્વારકેશ-૪, જામનગર - ૩૬૧૦૦૪',en:'Mayur Darshan, SUB-PLOT NO-13/5, AUM Residency, Copper City Road, Behind Madhav Baug 1, Near Akash Public School, Dwarkesh 4, Jamnagar - 361004'};
 let PL=null;
 function swapDef(){const n=S.lang;for(const i in DEF){const e=$(i);if(PL===null||e.value.trim()===DEF[i][PL].trim())e.value=DEF[i][n]}PL=n}
 const tv=id=>{const x=v(id);return x?T(x):''};
@@ -480,6 +534,61 @@ document.addEventListener('keydown',e=>{
  const st=e.shiftKey?1:.25,mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
  if(mv){e.preventDefault();dkEdit(i=>{i.x+=mv[0];i.y+=mv[1]})}});
 
+
+/* ===== v8: Envelope / Cover (theme-synced, size-fit, PDF + bulk) ===== */
+const CARD={a4:[297,210],a5:[210,148.5]},ENVP={c4:[324,229],c5:[229,162],sq:[240,240]};
+const EL={gu:{nv:'નિવાસ સ્થાન',stamp:'ટિકિટ',to:'To,'},en:{nv:'Residence',stamp:'Stamp',to:'To,'}};
+document.querySelector('defs').insertAdjacentHTML('beforeend','<symbol id="kal" viewBox="0 0 60 66"><ellipse class="b" cx="30" cy="12" rx="8" ry="10"/><path class="c" d="M30 23C20 21 12 15 7 6C18 6 26 12 30 23z"/><path class="c" d="M30 23C40 21 48 15 53 6C42 6 34 12 30 23z"/><path class="c" d="M30 23C27 15 27 9 30 3C33 9 33 15 30 23z" opacity=".7"/><rect class="b" x="14" y="26" width="32" height="7" rx="3.5"/><path class="a" d="M17 34C10 43 14 57 24 63H36C46 57 50 43 43 34Z"/><path d="M19 45H41M21 52H39" style="stroke:var(--pn);stroke-width:1.2;fill:none"/><circle class="b" cx="30" cy="40" r="3"/></symbol>');
+const fitOne=n=>{n.style.fontSize='';let f=1;while(n.scrollHeight>n.clientHeight+1&&f>.55){f-=.04;n.style.fontSize=f.toFixed(2)+'em'}};
+function envDims(){
+ const c=CARD[S.cardFmt]||CARD.a4;let w,h;
+ if(S.envSz==='custom'){w=+$('envW').value||324;h=+$('envH').value||229}
+ else if(S.envSz==='auto'){w=Math.round(c[0]+24);h=Math.round(c[1]+20)}
+ else{const p=ENVP[S.envSz]||ENVP.c4;w=p[0];h=p[1]}
+ w=Math.min(600,Math.max(120,w));h=Math.min(600,Math.max(90,h));return{w,h,c}}
+function envHTML(){
+ const L=LX(),P=PX(),t=TH[S.col],f=S.swap?0:1,{w,h}=envDims(),H=(100*h/w).toFixed(3),E=EL[S.lang];
+ const pre=g=>L.pre[g?0:1]?`<small>${L.pre[g?0:1]}</small> `:'';
+ const nmv=g=>`${pre(g)}<span class="foil">${P[g?'g':'b']}</span>`;
+ const guest=v('guest')?T(v('guest')):'';
+ const al=v('gaddr').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>T(x));
+ let lines=guest?[`${L.dear?`<b class="dr">${L.dear}</b> `:''}<u>${guest}</u>`].concat(al.slice(0,3)):al.slice(0,4);
+ while(lines.length<4)lines.push('');
+ const nim=tv('nm'),nvs=tv('nvas');
+ const corners=['top:1.1em;left:1.1em','top:1.1em;right:1.1em;transform:scaleX(-1)','bottom:1.1em;left:1.1em;transform:scaleY(-1)','bottom:1.1em;right:1.1em;transform:scale(-1)'].map(s=>ic('ps','ecn',s)).join('');
+ const ele=(m)=>`<svg style="width:12em;height:8.5em;${m?'transform:scaleX(-1)':''}"><use href="#el" width="100%" height="100%"/></svg>`;
+ return `<div class="ew" style="--W:${w}mm;--H:${h}mm;--pat:${t[1]};--pl:${t[2]};--pn:${t[3]};--ink:${t[4]};--hd:${t[5]};--g1:${t[6]};--g2:${t[7]};--ac:${t[8]};--tt:${t[9]}"><article class="ep ${S.lang}" style="aspect-ratio:${w}/${h}">
+<svg class="elat" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="color:var(--pl)"><defs><pattern id="epat" width="1.3" height="1.3" patternUnits="userSpaceOnUse"><path d="M0 0L1.3 1.3M1.3 0L0 1.3" stroke="currentColor" stroke-width=".08" fill="none"/><circle cx=".65" cy=".65" r=".2" fill="currentColor"/></pattern></defs><rect width="100" height="${H}" fill="url(#epat)"/></svg>
+<div class="epn"><i class="eb"></i>${corners}
+<div class="eic"><div class="efit">
+ <div class="erA">
+  <div class="eg">${gnI(12)}<small>${L.gan||''}</small></div>
+  <div class="e-c">${ic('kal','','width:4.2em;height:4.6em;flex:none')}<div class="e-t foil">${tv('etitle')}</div><div class="e-n">${nmv(f)} <span class="e-amp">${L.amp}</span> ${nmv(1-f)}</div>${hr(dgt(L.wdv))}</div>
+  <div class="eg">${maI(12)}<small>${L.ma||''}</small></div>
+ </div>
+ <div class="erB">
+  ${fw('width:9em;height:9em;opacity:.92')}
+  <div class="e-to"><div class="tt">${E.to}</div>${lines.map(x=>`<div class="e-ln">${x||'&nbsp;'}</div>`).join('')}</div>
+  <div class="e-stamp"><b>BOOK-POST</b><span>${E.stamp}</span></div>
+ </div>
+ <div class="erC">
+  <div class="e-nm"><div class="pill">${L.nim}</div><div class="n1">${nim}</div>${nvs?`<div class="n2">${nvs}</div>`:''}<div class="n3"><b>${L.mob}</b> ${L.num}</div></div>
+  <div class="e-bar">${ele(0)}${ic('fw','','width:6.5em;height:6.5em;flex:none;margin-bottom:.6em')}${ele(1)}</div>
+ </div>
+</div></div></div></article></div>`}
+function renderEnv(){
+ const box=$('envPv');if(!box)return;
+ box.innerHTML=envHTML();
+ $('pv').classList.toggle('off',!!S.env);box.classList.toggle('off',!S.env);
+ const{w,h,c}=envDims(),sd=(w-c[0])/2,tp=(h-c[1])/2,ok=sd>=5&&tp>=5;
+ if(S.envSz!=='custom'){$('envW').value=w;$('envH').value=h}
+ $('envW').disabled=$('envH').disabled=S.envSz!=='custom';
+ $('envDim').textContent=w+'×'+h+' mm';
+ $('envFit').innerHTML=`Kankotri <b>${c[0]}×${c[1]} mm</b> → Envelope <b>${w}×${h} mm</b> · side ${sd.toFixed(1)} mm, upar-neeche ${tp.toFixed(1)} mm — `+(ok?'<b style="color:#1b7a3a">✓ fit ho jayegi</b>':'<b style="color:#b3261e">✗ envelope chhota hai, size badhao</b>');
+ box.querySelectorAll('.efit').forEach(fitOne)}
+const snapEnv=()=>{const e=$('envPv').querySelector('.ew');return e?e.cloneNode(true):null};
+const wantEnv=()=>S.envInc!=='0'||$('envOnly').checked;
+const envPageCss=()=>{const d=envDims();return '@page env{size:'+d.w+'mm '+d.h+'mm;margin:0}'};
 function render(){
  const L=LX(),P=PX(),t=TH[S.col],k=LY[S.type][S.ly][0],nr=(k==='A'||k==='C')?' n':'';LCUR=L;
  const st=`--font-scale:1;--fs-sacred:1;--fs-title:1;--fs-names:1;--fs-body:1;--fs-details:1;--pad-scale:1;--move-x:0em;--move-y:0em;--pat:${t[1]};--pl:${t[2]};--pn:${t[3]};--ink:${t[4]};--hd:${t[5]};--g1:${t[6]};--g2:${t[7]};--ac:${t[8]};--tt:${t[9]};--tile:${tile(t[2])};--scl:${scl(t[3])}`,f=S.swap?0:1;
@@ -489,9 +598,9 @@ function render(){
  const pr2=g=>{const q=g?'g':'b';return `<div class="po">${S.lang==='gu'?`${P[q+'v']} ${P[q+'f']}${L.fo} ${P.and} ${P[q+'m']}${g?L.so:L.do}`:`${g?L.so:L.do} ${P[q+'f']} ${P.and} ${P[q+'m']}${P[q+'v']?', '+P[q+'v']:''}`}</div>`},nb=g=>`<div class="nm big">${L.pre[g?0:1]?`<small>${L.pre[g?0:1]}</small> `:''}<span class="foil">${P[g?'g':'b']}</span></div>`;
  const pair2=`<div class="pair" style="gap:.8em">${[f,1-f].map((g,i)=>`<div>${pr2(g)}${nb(g)}</div>`).join(`<div class="amp wlc">${L.wl}</div>`)}</div>`;
  const inv2=`<div class="msg" style="font-size:1.28em">${L.dear?`<b class="dr">${L.dear}</b> ${v('guest')?`<u>${T(v('guest'))}</u>`:'<i class="bl w"></i>'}<br>`:''}${L.m1}</div>${pair2}<div style="height:.8em"></div><div class="msg" style="font-size:1.28em">${m2}</div>`;
- const dt=`<div class="dt"><b>${L.wd}:</b> ${dgt(L.wdv)} &nbsp;•&nbsp; <b>${L.bh}:</b> <small>${dgt(L.bhd)}</small> ${bt}<br><b>${L.venue}:</b> ${L.venv}<br><b>${L.mob}</b> ${L.num} &nbsp;•&nbsp; <b>${L.host}:</b> ${fhv}</div>`;
+ const nv=v('nvas')?`<br><b>${EL[S.lang].nv}:</b> ${tv('nvas')}`:'';const dt=`<div class="dt"><b>${L.wd}:</b> ${dgt(L.wdv)} &nbsp;•&nbsp; <b>${L.bh}:</b> <small>${dgt(L.bhd)}</small> ${bt}<br><b>${L.venue}:</b> ${L.venv}${nv}<br><b>${L.mob}</b> ${L.num} &nbsp;•&nbsp; <b>${L.host}:</b> ${fhv}</div>`;
  const cr='<div class="cr">Designed by Darshan Nakum</div>',gan=`<div class="gan">${L.gan}</div>`,ti=`<div class="ti foil">${L.inv}</div>`;
- const names=`<div class="nm big"><span class="foil">${P[f?'g':'b']}</span> <span class="amp">${L.amp}</span> <span class="foil">${P[f?'b':'g']}</span></div>`,d1=`<div class="dt"><b>${dgt(L.wdv)}</b></div><div class="dt" style="font-size:1.25em;line-height:1.5">${L.venv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.nim}:</b> ${nmv}</div>`;
+ const names=`<div class="nm big"><span class="foil">${P[f?'g':'b']}</span> <span class="amp">${L.amp}</span> <span class="foil">${P[f?'b':'g']}</span></div>`,d1=`<div class="dt"><b>${dgt(L.wdv)}</b></div><div class="dt" style="font-size:1.25em;line-height:1.5">${L.venv}${nv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.nim}:</b> ${nmv}</div>`;
  const dearL=`<b class="dr">${L.dear}</b> ${v('guest')?`<u>${T(v('guest'))}</u>`:'<i class="bl w"></i>'}`;
  const pn=(h,x,sty,pst)=>`<div class="pn" style="${pst||''}"><i class="sc"></i><i class="sc b"></i>${x||''}<div class="in" style="${sty||''}">${h}</div></div>`;
  const fr=(h,o={})=>{
@@ -520,12 +629,12 @@ function render(){
   const cv=`${ti}${names}${d1}`;
   pages=[fr(cv,{cv:1,hm:hm2(28),x:deco,sty:'top:17em;bottom:5.8em;justify-content:space-around;gap:.35em',gn:k!=='B'&&k!=='C'}),
    fr(`${ti}${inv2}<div style="height:1.2em;flex:none"></div>`,{gn:1}),
-   fr(`<div style="height:${k==='A'?1.5:5}em;flex:none"></div><div class="${nr}" style="display:contents">${hr(L.prog)}</div><div class="tl${nr}" style="width:100%">${evs}</div>${hr(L.vn)}<div class="dt"><b>${L.wd}:</b> ${dgt(L.wdv)}<br><b>${L.bh}:</b> ${dgt(L.bhd)} ${bt}<br><b>${L.venue}:</b> ${L.venv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.host}:</b> ${fhv}</div>`.replace('<div class="tl'+nr+'"','<div class="tl'+nr+'"')),
+   fr(`<div style="height:${k==='A'?1.5:5}em;flex:none"></div><div class="${nr}" style="display:contents">${hr(L.prog)}</div><div class="tl${nr}" style="width:100%">${evs}</div>${hr(L.vn)}<div class="dt"><b>${L.wd}:</b> ${dgt(L.wdv)}<br><b>${L.bh}:</b> ${dgt(L.bhd)} ${bt}<br><b>${L.venue}:</b> ${L.venv}${nv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.host}:</b> ${fhv}</div>`.replace('<div class="tl'+nr+'"','<div class="tl'+nr+'"')),
    fr(`<div style="height:${k==='A'?.4:3.4}em;flex:none"></div>${hr(L.fam)}<div class="dr" style="font-size:1.4em;margin-top:-.4em">${fhv}</div><div style="display:grid;gap:.35em;width:86%;font-size:1.34em;line-height:1.4">${pl('fam')}</div><div style="display:flex;gap:2em;width:100%;line-height:1.4"><div style="flex:2"><div class="dr" style="font-size:1.4em">${L.ms}</div><div style="display:grid;gap:.3em;font-size:1.24em">${pl('ms')}</div></div><div style="flex:1"><div class="dr" style="font-size:1.4em">${L.ds}</div><div style="display:grid;font-size:1.28em">${pl('ds')}</div></div></div><div class="msg" style="font-size:1.2em;line-height:1.5"><b class="dr">${L.th}</b><br>${tx}<br><b>${tnm}</b></div>`)];
   if(S.pg>3)S.pg=0}
  $('pv').innerHTML=pages.map((h,i)=>`<div class="pw${i===S.pg?'':' hid'}"><article class="pp ${S.lang}${(k==='D'||k==='E')?' plain':''}" style="${st}">${h.replace('<div class="in"','<div class="kb" style="position:absolute;'+KI[k]+';overflow:hidden;pointer-events:none"></div><div class="in"')}<div class="dkf"></div></article></div>`).join('');
  eachPage(fit1);eachPage(decorPage);setupElementEditing();refreshDecoUI();
- $('pgs').innerHTML=(pages.length>1?['Cover','Invite','Events','Family'].map((n,i)=>`<button class="ch${i===S.pg?' on':''}" data-i="${i}">${n}</button>`).join(''):'')+`<small>${pend?'converting…':''}</small>`;
+ $('pgs').innerHTML=(pages.length>1?['Cover','Invite','Events','Family'].map((n,i)=>`<button class="ch${i===S.pg?' on':''}" data-i="${i}">${n}</button>`).join(''):'')+'<button class="ch'+(S.env?' on':'')+'" data-env="1">✉ Envelope</button>'+`<small>${pend?'converting…':''}</small>`;renderEnv();
 }
 
 function setupElementEditing(){
@@ -630,9 +739,10 @@ function tpl(){
  $('lyn').textContent=LY[S.type][S.ly][1];$('cln').textContent=t[0];$('bkw').style.display=S.type==='one'?'none':'';['wl','nim','time','prog','vn','fam','ms','ds','th'].forEach(k=>{const e=$('x_'+k);if(e)e.closest('label').style.display=S.type==='one'?'none':''})}
 $('tg').onclick=e=>{const b=e.target.closest('.tp');if(b){S.ly=+b.dataset.i;tpl();render()}};
 $('cg').onclick=e=>{const b=e.target.closest('.cp');if(b){S.col=+b.dataset.i;tpl();render()}};
-$('pgs').onclick=e=>{const b=e.target.closest('.ch');if(b){S.pg=+b.dataset.i;render()}};
+$('pgs').onclick=e=>{const b=e.target.closest('.ch');if(!b)return;if(b.dataset.env){S.env=!S.env;render();return}S.env=false;S.pg=+b.dataset.i;render()};
 const seg=(id,k,fn)=>$(id).onclick=e=>{const b=e.target.closest('.ch');if(!b)return;S[k]=b.dataset.v;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));fn&&fn()};
 seg('tc','type',()=>{S.ly=0;S.pg=0;tpl();render()});seg('lc','lang',()=>{swapDef();render()});
+seg('envSzc','envSz',()=>render());seg('cardFmtc','cardFmt',()=>render());seg('envIncc','envInc',()=>render());
 $('zm').onclick=()=>{const z=$('pv').classList.toggle('z');$('zm').textContent=z?'🔍 Fit to screen':'🔍 Zoom preview'};
 $('rs2').onclick=()=>{PL=null;swapDef();render()};
 $('sw').onclick=()=>{S.swap=!S.swap;render()};
@@ -646,7 +756,7 @@ const LAT_G=(()=>{const W=80,H=56.5657,T=1.131;let l='',d='';
  for(let i=0;i*T<W;i++)for(let j=0;j*T<H;j++)d+=`M${((i+.5)*T).toFixed(3)} ${((j+.5)*T).toFixed(3)}h.01`;
  return `<g id="latp"><path d="${l}" stroke="currentColor" stroke-width=".07" fill="none"/><path d="${d}" stroke="currentColor" stroke-width=".36" stroke-linecap="round" fill="none"/></g>`})();
 const PRINT_CSS=`@page{size:297mm 210mm;margin:0}
-html,body{margin:0!important;padding:0!important;background:#fff!important;width:297mm!important;height:auto!important;overflow:visible!important}
+html,body{margin:0!important;padding:0!important;background:#fff!important;width:auto!important;height:auto!important;overflow:visible!important}
 *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 .pw,.pw.hid{display:block!important;position:relative!important;width:297mm!important;height:209.9mm!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;break-after:page;page-break-after:always;break-inside:avoid;container-type:inline-size}
 .pw:last-child{break-after:auto;page-break-after:auto}
@@ -654,7 +764,10 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;width
 .pp.plain{background:var(--pn)!important}
 .pn{box-shadow:none!important}.ar{filter:none!important}
 .foil{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--g1)!important;-webkit-text-fill-color:var(--g1)!important}
-.editable-item,.dki{outline:0!important;cursor:auto!important;filter:none!important}`;
+.editable-item,.dki{outline:0!important;cursor:auto!important;filter:none!important}
+.ew{page:env;display:block!important;position:relative!important;width:var(--W)!important;height:calc(var(--H) - .1mm)!important;max-width:none!important;margin:0!important;overflow:hidden!important;break-after:page;page-break-after:always;break-inside:avoid;container-type:inline-size}
+.ew:last-child{break-after:auto;page-break-after:auto}
+.ew .ep{width:100%!important;height:100%!important;aspect-ratio:auto!important;box-shadow:none!important}`;
 function snapPages(){
  return[...$('pv').querySelectorAll('.pw')].map(pw=>{
   const c=pw.cloneNode(true);c.className='pw';c.removeAttribute('style');
@@ -668,10 +781,10 @@ function postPrint(d,w){
  d.querySelectorAll('.sc').forEach(s=>{if(s.dataset.v)return;const em=parseFloat(w.getComputedStyle(s).fontSize)||10,wd=s.offsetWidth/em;if(!wd)return;
   let p='';for(let i=0;i<Math.ceil(wd/1.7);i++)p+=`M${(i*1.7).toFixed(2)} 1.7a.85 .85 0 0 1 1.7 0z`;
   s.dataset.v=1;s.style.background='none';s.innerHTML=`<svg viewBox="0 0 ${wd.toFixed(3)} 1.7" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:hidden"><path d="${p}" style="fill:var(--pn)"/></svg>`});
- d.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children].forEach(c=>c.style.zoom='');while(n.scrollHeight>n.clientHeight+1&&f>.66){f-=.03;[...n.children].forEach(c=>c.style.zoom=f)}})}
+ d.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children].forEach(c=>c.style.zoom='');while(n.scrollHeight>n.clientHeight+1&&f>.66){f-=.03;[...n.children].forEach(c=>c.style.zoom=f)}});d.querySelectorAll('.efit').forEach(fitOne)}
 async function sendToPrinter(nodes,title,wait){
  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n'),defs=document.querySelector('svg[width="0"]').outerHTML;
- const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+(FONT_HREF?'<link rel="stylesheet" href="'+FONT_HREF+'">':'')+'<style>'+css+'\n'+PRINT_CSS+'</style></head><body>'+defs+'<svg width="0" height="0" style="position:absolute"><defs>'+LAT_G+'</defs></svg>'+nodes.map(n=>n.outerHTML).join('')+'</body></html>';
+ const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+(FONT_HREF?'<link rel="stylesheet" href="'+FONT_HREF+'">':'')+'<style>'+css+'\n'+PRINT_CSS+'\n'+envPageCss()+'</style></head><body>'+defs+'<svg width="0" height="0" style="position:absolute"><defs>'+LAT_G+'</defs></svg>'+nodes.map(n=>n.outerHTML).join('')+'</body></html>';
  const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-10000px;top:0;width:1123px;height:794px;border:0';
  document.body.appendChild(f);
  await new Promise(r=>{f.onload=r;f.srcdoc=html;setTimeout(r,8000)});
@@ -690,10 +803,13 @@ async function settle(){try{await document.fonts.ready}catch(e){}render();for(le
 let printing=false;
 async function printCurrent(){
  if(printing)return;printing=true;const bs=[$('pr'),$('pr2')],o=bs.map(b=>b.textContent);bs.forEach(b=>b.textContent='Preparing…');
- try{await settle();await sendToPrinter(snapPages(),'Wedding Invitation')}
+ try{await settle();await sendToPrinter([...(S.envInc!=='0'?[snapEnv()]:[]),...snapPages()],'Wedding Invitation')}
  catch(e){alert('PDF taiyar nahi ho paya: '+e.message)}
  bs.forEach((b,i)=>b.textContent=o[i]);printing=false}
 $('pr').onclick=$('pr2').onclick=printCurrent;
+$('envPdf').onclick=async()=>{if(printing)return;printing=true;const b=$('envPdf'),o=b.textContent;b.textContent='Preparing…';
+ try{await settle();await sendToPrinter([snapEnv()],'Envelope Cover'+(v('guest')?' - '+v('guest'):''))}catch(e){alert('Cover PDF nahi ban paya: '+e.message)}
+ b.textContent=o;printing=false};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='p'){e.preventDefault();printCurrent()}});
 /* bulk: one copy per name */
 try{$('bulkNames').value=localStorage.getItem('dn-bulk-names')||''}catch(e){}
@@ -716,7 +832,7 @@ async function buildSets(names,st,btn){
  const bad=await prefetchGu(names);
  if(bad.length&&!confirm('Ye shabd Gujarati nahi ho paye (internet check karein): '+bad.join(', ')+'\n\nPhir bhi English naam ke saath aage badhein?'))throw new Error('cancelled');
  const sets=[];
- for(let i=0;i<names.length;i++){st.textContent='Ban raha hai '+(i+1)+'/'+names.length+' – '+names[i];btn.textContent='⏳ '+(i+1)+'/'+names.length;$('guest').value=names[i];await settle();sets.push(snapPages())}
+ for(let i=0;i<names.length;i++){st.textContent='Ban raha hai '+(i+1)+'/'+names.length+' – '+names[i];btn.textContent='⏳ '+(i+1)+'/'+names.length;const pr=names[i].split('|'),ad=pr.slice(1).join('|').split(/\s*;\s*/).map(x=>x.trim()).filter(Boolean).join('\n');$('guest').value=pr[0].trim();$('gaddr').value=ad;await settle();const sp=snapPages();sp.env=snapEnv();sets.push(sp)}
  return sets}
 const pageIdx=sets=>{let idx=sets[0].map((_,p)=>p);
  if($('bulkOnly').checked){const df=idx.filter(p=>sets.some(x=>x[p].innerHTML!==sets[0][p].innerHTML));if(df.length)idx=df}
@@ -727,15 +843,15 @@ $('bulkGo').onclick=async()=>{
  if(printing)return;
  const names=getNames();
  if(!names.length){alert('Pehle naam daalein – ek line mein ek naam.');return}
- printing=true;const btn=$('bulkGo'),o=btn.textContent,st=$('bulkSt'),keep=$('guest').value;btn.disabled=true;$('bulkSep').disabled=true;
+ printing=true;const btn=$('bulkGo'),o=btn.textContent,st=$('bulkSt'),keep=$('guest').value,keepA=$('gaddr').value;btn.disabled=true;$('bulkSep').disabled=true;
  try{
   const sets=await buildSets(names,st,btn);
-  $('guest').value=keep;await settle();
-  const idx=pageIdx(sets),out=[];sets.forEach(x=>idx.forEach(p=>out.push(x[p])));
+  $('guest').value=keep;$('gaddr').value=keepA;await settle();
+  const idx=pageIdx(sets),out=[];sets.forEach(x=>{if(wantEnv())out.push(x.env);if(!$('envOnly').checked)idx.forEach(p=>out.push(x[p]))});
   st.textContent=names.length+' naam · '+out.length+' page – print window mein Save as PDF chunein.';
   await sendToPrinter(out,'Invitations ('+names.length+' guests)');
  }catch(e){if(e.message!=='cancelled')alert('Bulk PDF nahi ban paya: '+e.message)}
- finally{$('guest').value=keep;render();btn.disabled=false;$('bulkSep').disabled=false;btn.textContent=o;printing=false}};
+ finally{$('guest').value=keep;$('gaddr').value=keepA;render();btn.disabled=false;$('bulkSep').disabled=false;btn.textContent=o;printing=false}};
 /* 2) har naam ki alag PDF – file name: “સ્નેહી સ્વજન <ગુજરાતી નામ>.pdf” */
 let stopSep=false;
 $('bulkSep').onclick=async()=>{
@@ -743,23 +859,23 @@ $('bulkSep').onclick=async()=>{
  if(printing){if(btn.dataset.run){stopSep=true;btn.textContent='Rok raha hai…'}return}
  const names=getNames();
  if(!names.length){alert('Pehle naam daalein – ek line mein ek naam.');return}
- printing=true;stopSep=false;btn.dataset.run=1;const o=btn.textContent,st=$('bulkSt'),keep=$('guest').value;$('bulkGo').disabled=true;
+ printing=true;stopSep=false;btn.dataset.run=1;const o=btn.textContent,st=$('bulkSt'),keep=$('guest').value,keepA=$('gaddr').value;$('bulkGo').disabled=true;
  try{
   const sets=await buildSets(names,st,btn);
-  $('guest').value=keep;await settle();
+  $('guest').value=keep;$('gaddr').value=keepA;await settle();
   const idx=pageIdx(sets),used={};
   for(let i=0;i<names.length;i++){
    if(stopSep)break;
-   let t=(S.lang==='gu'?gu(names[i]):names[i]).replace(/[\\\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim();
+   let t=(S.lang==='gu'?gu(names[i].split('|')[0]):names[i].split('|')[0]).replace(/[\\\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim();
    used[t]=(used[t]||0)+1;if(used[t]>1)t+=' ('+used[t]+')';
    btn.textContent='⏹ Rokein ('+(i+1)+'/'+names.length+')';
    st.textContent=(i+1)+'/'+names.length+' – '+t+'.pdf  → print window mein Save dabayein (naam pehle se bhara hoga)';
-   await sendToPrinter(idx.map(p=>sets[i][p]),t,true);
+   await sendToPrinter([...(wantEnv()?[sets[i].env]:[]),...($('envOnly').checked?[]:idx.map(p=>sets[i][p]))],t,true);
   }
   st.textContent=stopSep?'Roka gaya.':'Sabhi '+names.length+' PDF ho gayi.';
  }catch(e){if(e.message!=='cancelled')alert('PDF nahi ban paya: '+e.message)}
- finally{$('guest').value=keep;render();$('bulkGo').disabled=false;btn.textContent=o;delete btn.dataset.run;printing=false}};
-$('rs').onclick=()=>{['guest','bt'].forEach(i=>$(i).value='');render()};
+ finally{$('guest').value=keep;$('gaddr').value=keepA;render();$('bulkGo').disabled=false;btn.textContent=o;delete btn.dataset.run;printing=false}};
+$('rs').onclick=()=>{['guest','gaddr','bt'].forEach(i=>$(i).value='');render()};
 /* ===== Save / restore / reset / backup ===== */
 const SKEY='dn-wedding-studio:v1';
 let savedSig='',isDirty=false,noWarn=false,lastSaved=0,dtm;
@@ -784,7 +900,7 @@ function applySaved(o){
  for(const k in(o.C||{}))if(!C[k])C[k]=o.C[k];
  PL=o.PL||S.lang;
  for(const id in(o.F||{})){const e=$(id);if(e)e.value=o.F[id]}
- syncSeg('tc',S.type);syncSeg('lc',S.lang);
+ syncSeg('tc',S.type);syncSeg('lc',S.lang);syncSeg('envSzc',S.envSz);syncSeg('cardFmtc',S.cardFmt);syncSeg('envIncc',S.envInc);
  for(const k in elementState)delete elementState[k];Object.assign(elementState,o.E||{});
  for(const k in DECO)delete DECO[k];
  for(const k in(o.D||{}))DECO[k]={custom:true,items:o.D[k].items||[]};
