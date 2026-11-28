@@ -131,6 +131,16 @@ details summary{cursor:pointer;font:600 12px 'DM Sans';text-transform:uppercase;
 #svSt{font-size:11px;color:#786e66;max-width:140px;line-height:1.3}#svSt.dirty{color:#b3261e;font-weight:700}
 #saveBlock .row+.row{margin-top:6px}#saveBlock .row .sec{flex:1;font-size:12px;padding:9px 8px}
 @media print{.dki,.dki:hover,.dki.is-sel{outline:0!important}.dk-h,#saveFab{display:none!important}}
+/* ---- v6: bigger small-print, layering safety, vector flute extras ---- */
+.pp .dt{font-size:calc(1.72em * var(--fs-details,1))}
+.pp .msg{font-size:calc(1.46em * var(--fs-body,1))}
+.pp .po{font-size:calc(1.4em * var(--fs-body,1))}
+.et span{font-size:1.4em}.et b{font-size:1.68em}.fl{font-size:1.5em}.cr{font-size:.95em}
+.kb{isolation:isolate}
+symbol{overflow:visible}.kfl,.kf{overflow:visible}
+.lat{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+@media(min-width:901px){.pv{max-height:calc(100vh - 130px)}}
+@media print{#pr2wrap,#bulkBox{display:none!important}.pp{background:var(--pat)!important}.pp.plain{background:var(--pn)!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lo" viewBox="0 0 60 20"><g fill="currentColor"><path d="M30 1C35 6 35 13 30 19C25 13 25 6 30 1z"/><path d="M30 19C22 18 17 12 15 5C23 6 28 11 30 19z"/><path d="M30 19C38 18 43 12 45 5C37 6 32 11 30 19z"/><path d="M30 19C18 20 8 15 3 8C13 7 24 11 30 19z"/><path d="M30 19C42 20 52 15 57 8C47 7 36 11 30 19z"/></g></symbol>
@@ -205,8 +215,14 @@ details summary{cursor:pointer;font:600 12px 'DM Sans';text-transform:uppercase;
   <button type="button" class="sec" id="dkLayer" disabled>Text ke peeche bhejo</button>
   <button type="button" class="sec" id="dkDel" disabled>Delete</button>
  </div>
+ <div class="ee-actions">
+  <button type="button" class="sec" id="dkFront" disabled>⤒ Sabse upar</button>
+  <button type="button" class="sec" id="dkUp" disabled>↑ Ek upar</button>
+  <button type="button" class="sec" id="dkDown" disabled>↓ Ek neeche</button>
+  <button type="button" class="sec" id="dkBack" disabled>⤓ Sabse neeche</button>
+ </div>
  <div class="ee-actions"><button type="button" class="sec" id="dkAuto">↺ Is page ka decor auto-arrange karo</button></div>
- <div class="ee-note">Image ko drag karke move karein (Ctrl + drag = page/text/image ke center, left-right, top-bottom par snap), corner ke gol handle se resize. Text ke neeche chhupi image ko upar list se chunein (⬇ = text ke peeche). Delete aur arrow keys bhi chalti hain.</div>
+ <div class="ee-note">Image ko drag karke move karein (Ctrl + drag = page/text/image ke center, left-right, top-bottom par snap), corner ke gol handle se resize. Text ke neeche chhupi image ko text ki khali jagah par click karein, ya <b>Alt + click</b> karein, ya upar list se chunein (⬇ = text ke peeche). Upar/neeche ke buttons Canva ki tarah text ke upar-neeche bhi le jaate hain. Delete aur arrow keys bhi chalti hain.</div>
 </div>
 
 <div class="blk nosave" id="saveBlock" style="margin-top:12px">
@@ -217,10 +233,17 @@ details summary{cursor:pointer;font:600 12px 'DM Sans';text-transform:uppercase;
  <p class="hint">Save is browser mein hota hai (is device + is browser par). Doosre phone/computer par le jaane ke liye “Backup file” download karke wahan “Backup load” karein. Ctrl+S bhi chalta hai.</p>
 </div>
 
+<div class="blk nosave" id="bulkBox" style="margin-top:12px">
+ <h2>Bulk invitations <em>(sneh-swajan list)</em></h2>
+ <label class="f"><span>Naam – ek line mein ek naam</span><textarea id="bulkNames" style="min-height:110px" placeholder="જયેશભાઈ પટેલ&#10;Ramesh Mehta&#10;..."></textarea></label>
+ <label style="display:flex;gap:7px;align-items:center;font-size:12px;margin:8px 0"><input type="checkbox" id="bulkOnly" style="width:auto"> Sirf naam wale page (baki common pages dobara nahi)</label>
+ <div class="row"><button class="pri" id="bulkGo" type="button">⚡ Sabki individual copy – ek click</button></div>
+ <p class="hint" id="bulkSt">Har naam ki alag copy ek hi PDF mein ek ke baad ek banegi (pehle naam ke saare pages, phir doosre ke…).</p>
+</div>
 <div class="row"><button class="pri" id="pr">Download / Print PDF</button><button class="sec" id="rs">Clear</button></div>
-<p class="hint">PDF: Save as PDF → A4 Landscape, Margins: None, “Background graphics” ON.</p>
+<p class="hint">PDF: button dabate hi A4 Landscape, no margin aur background graphics apne aap set ho jate hain – bas print window mein <b>Destination → Save as PDF</b> chunein. (Ctrl+P bhi yahi karta hai.)</p>
 </section>
-<section class="right"><div class="pgs" id="pgs"></div><button class="sec" id="zm" type="button">🔍 Zoom preview</button><div class="pv" id="pv"></div></section>
+<section class="right"><div class="pgs" id="pgs"></div><button class="sec" id="zm" type="button">🔍 Zoom preview</button><div class="pv" id="pv"></div><div class="row" id="pr2wrap" style="margin-top:8px"><button class="pri" id="pr2" type="button">⬇ Download / Print PDF</button></div></section>
 </div>
 <div id="saveFab" class="nosave"><button class="pri" id="svFab" type="button">💾 Save</button><span id="svSt">Not saved yet</span></div>
 <script>
@@ -279,8 +302,11 @@ function PX(){const P={and:tv('x_and')};for(const k in OV)P[k]=tv(OV[k]);return 
 (()=>{let o='';[[12,'a',0],[10,'c',15],[8,'b',0]].forEach((r,j)=>{for(let i=0;i<r[0];i++)o+=`<path class="${r[1]}" d="M70 8C82 24 82 44 70 62C58 44 58 24 70 8z" transform="rotate(${i*360/r[0]+r[2]} 70 70) translate(70 70) scale(${1-j*.27}) translate(-70 -70)" style="stroke:var(--pn);stroke-width:1.2"/>`});
 document.querySelector('defs').insertAdjacentHTML('beforeend',`<symbol id="fw" viewBox="0 0 140 140">${o}<circle class="d" cx="70" cy="70" r="13" style="stroke:var(--g1);stroke-width:1.5"/><circle class="b" cx="70" cy="70" r="6"/></symbol>`)})();
 (()=>{let b='';for(let y=28;y<=112;y+=5){const w=7+Math.sin((y-28)/84*3.14)*10;b+=`<path d="M30 ${y+8}L${30-w} ${y-2}M30 ${y+8}L${30+w} ${y-2}" style="stroke:var(--g1);stroke-width:1.1;fill:none"/>`}
+const pe=(x,y,r)=>`<circle class="c" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="stroke:var(--g1);stroke-width:.5"/>`,
+strand=(x0,dx,len)=>{let q=`<path d="M${x0} 19L${x0+dx} ${19+len}" style="stroke:var(--g1);stroke-width:.6;fill:none"/>`;for(let t=.22;t<.85;t+=.17)q+=pe(x0+dx*t,19+len*t,1.6);return q+pe(x0+dx,19+len,2.6)},
+tas=`<ellipse class="b" cx="20" cy="19" rx="3.2" ry="2.2"/>`+strand(20,-6,20)+strand(20,0,29)+strand(20,6,20)+`<ellipse class="b" cx="46" cy="19" rx="2.6" ry="1.8"/><use href="#mp" x="39" y="21" width="14" height="31" transform="rotate(188 46 36.5)"/>`+`<ellipse class="b" cx="58" cy="19" rx="2.4" ry="1.7"/>`+strand(58,6,16);
 const ho=[0,1,2,3,4].map(i=>`<circle class="d" cx="${70+i*17}" cy="12" r="2.2"/>`).join('');
-document.querySelector('defs').insertAdjacentHTML('beforeend',`<symbol id="mp" viewBox="0 0 60 140"><path d="M30 140C28 110 32 70 30 30" style="stroke:var(--g1);stroke-width:1.8;fill:none"/>${b}<ellipse class="c" cx="30" cy="30" rx="16" ry="23"/><ellipse class="d" cx="30" cy="30" rx="11.5" ry="17"/><ellipse class="b" cx="30" cy="30" rx="7.5" ry="11.5"/><ellipse class="d" cx="30" cy="28" rx="3.5" ry="5.5"/></symbol><symbol id="bn" viewBox="0 0 210 24"><path d="M10 12C2 14 0 20 4 23M10 12C4 11 0 6 3 1" style="stroke:var(--g1);stroke-width:1.4;fill:none"/><rect class="b" x="12" y="5" width="192" height="14" rx="7"/><rect class="c" x="26" y="5" width="4" height="14"/><rect class="c" x="52" y="5" width="4" height="14"/><rect class="c" x="188" y="5" width="4" height="14"/><ellipse class="d" cx="40" cy="12" rx="4" ry="2.6"/>${ho}</symbol>`)})();
+document.querySelector('defs').insertAdjacentHTML('beforeend',`<symbol id="mp" viewBox="0 0 60 140"><path d="M30 140C28 110 32 70 30 30" style="stroke:var(--g1);stroke-width:1.8;fill:none"/>${b}<ellipse class="c" cx="30" cy="30" rx="16" ry="23"/><ellipse class="d" cx="30" cy="30" rx="11.5" ry="17"/><ellipse class="b" cx="30" cy="30" rx="7.5" ry="11.5"/><ellipse class="d" cx="30" cy="28" rx="3.5" ry="5.5"/></symbol><symbol id="bn" viewBox="0 0 210 24" overflow="visible"><path d="M10 12C2 14 0 20 4 23M10 12C4 11 0 6 3 1" style="stroke:var(--g1);stroke-width:1.4;fill:none"/><rect class="b" x="12" y="5" width="192" height="14" rx="7"/><rect class="c" x="26" y="5" width="4" height="14"/><rect class="c" x="52" y="5" width="4" height="14"/><rect class="c" x="188" y="5" width="4" height="14"/><ellipse class="d" cx="40" cy="12" rx="4" ry="2.6"/>${ho}${tas}</symbol>`)})();
 const KI={A:'inset:0;clip-path:polygon(7% 100%,7% 34%,17% 24%,34% 12%,50% 6%,66% 12%,83% 24%,93% 34%,93% 100%)',B:'inset:2.2em',C:'inset:2.2em',D:'inset:4.5em',F:'inset:5em',G:'inset:4em',H:'inset:6em 4.5em',E:'inset:0'};
 const SP={A:[3.6,2.6,3.6,2.6],B:[6.8,5.4,6.8,5.4],C:[3.6,2.6,6,4.4],D:[8.4,7.2,8.4,7.2],E:[3.6,2.6,3.6,2.6],F:[6.8,6.2,6.8,6.2],G:[6.8,5.4,6.8,5.4],H:[6.8,6.6,6.8,6.6]};
 function eachPage(fn){const pws=[...$('pv').querySelectorAll('.pw')],vis=pws.find(x=>!x.classList.contains('hid')),W=vis?vis.offsetWidth:660;pws.forEach((pw,i)=>{const h=pw.classList.contains('hid');if(h){pw.style.cssText='display:block;position:absolute;visibility:hidden;left:0;top:0;width:'+W+'px'}fn(pw,i);if(h)pw.style.cssText=''})}
@@ -291,7 +317,7 @@ function fit1(pw){pw.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children]
    o = opacity, l = 'f' in front of text / 'b' behind text, fx = flipped.
    A page keeps the old automatic arrangement until you touch its decor (then it is frozen = "custom"). */
 const DECO={},BD={fl:[36,4.3],ft:[9,21],gn:[13,10],ma:[13,10]},NAMES={fl:'Flute',ft:'Morpankh',gn:'Ganesh',ma:'Chamunda'};
-let UID=0,selDeco=null,LCUR=null,dk=null;
+let UID=0,selDeco=null,LCUR=null,dk=null,deepFlag=false;
 /* default morpankh: [side,x%,y%,width em,height em,rotate,opacity] relative to the content box */
 const KBV=[[['l',1,44,9,21,-14,.14],['r',2,10,7.5,17.5,16,.12],['r',1,56,7.5,17.5,10,.1]],
 [['r',1,46,9,21,14,.14],['l',2,12,7.5,17.5,-16,.12],['l',1,60,7.5,17.5,-10,.1]],
@@ -307,7 +333,7 @@ const isGod=it=>it.t==='gn'||it.t==='ma';
 const dsel=id=>'.dki[data-id="'+id+'"]';
 function styleEl(e,it,off){
  const sx=(it.fx&&!isGod(it))?-it.s:it.s,b=BD[it.t];
- e.style.cssText=`position:absolute;left:${(it.x-off[0]).toFixed(3)}em;top:${(it.y-off[1]).toFixed(3)}em;`+(isGod(it)?'':`width:${b[0]}em;height:${b[1]}em;`)+`opacity:${it.o};--s:${it.s};transform:rotate(${it.r}deg) scale(${sx},${it.s})`;
+ e.style.cssText=`position:absolute;left:${(it.x-off[0]).toFixed(3)}em;top:${(it.y-off[1]).toFixed(3)}em;`+(isGod(it)?'':`width:${b[0]}em;height:${b[1]}em;`)+`opacity:${it.o};z-index:${it.z|0};--s:${it.s};transform:rotate(${it.r}deg) scale(${sx},${it.s})`;
  e.dataset.ox=off[0];e.dataset.oy=off[1]}
 function mkEl(it,off){
  const e=document.createElement('div'),L=LCUR||{};e.className='dki'+(isGod(it)?' sac':'');e.dataset.id=it.id;
@@ -368,7 +394,7 @@ function refreshDecoUI(){
  const n={};
  $('dkList').innerHTML=D&&D.items.length?D.items.map(it=>{n[it.t]=(n[it.t]||0)+1;return `<button type="button" class="ch${selDeco&&selDeco.id===it.id?' on':''}" data-id="${it.id}">${NAMES[it.t]} ${n[it.t]}${it.l==='b'?' ⬇':''}</button>`}).join(''):'<span class="hint">Is page par abhi koi decor image nahi hai – upar se add karein.</span>';
  const it=curIt();
- ['dkScale','dkRot','dkOp','dkDup','dkLayer','dkDel'].forEach(id=>$(id).disabled=!it);$('dkFlip').disabled=!it||isGod(it);
+ ['dkScale','dkRot','dkOp','dkDup','dkLayer','dkDel','dkFront','dkUp','dkDown','dkBack'].forEach(id=>$(id).disabled=!it);$('dkFlip').disabled=!it||isGod(it);
  $('dkName').textContent=it?NAMES[it.t]+(it.l==='b'?' · text ke peeche':' · text ke aage'):'Image par click karein';
  $('dkLayer').textContent=it&&it.l==='b'?'Text ke aage lao':'Text ke peeche bhejo';
  if(it)syncSliders()}
@@ -387,12 +413,32 @@ $('dkOp').addEventListener('input',e=>dkEdit(i=>{i.o=+e.target.value}));
 $('dkFlip').onclick=()=>dkEdit(i=>{i.fx=i.fx?0:1});
 $('dkDel').onclick=delDeco;
 $('dkDup').onclick=()=>{const pp=curPP(),D=curD(),it=curIt();if(!it)return;freeze(pp,D);const c={...it,id:'u'+(++UID),x:it.x+2,y:it.y+2};D.items.push(c);paintAll(pp,D);selectDeco(pp,c.id)};
+function layerMove(op){
+ const pp=curPP(),D=curD(),it=curIt();if(!it)return;freeze(pp,D);
+ const L=D.items.map((x,i)=>[x,i]).sort((a,b)=>(a[0].l==='b'?0:1)-(b[0].l==='b'?0:1)||(a[0].z|0)-(b[0].z|0)||a[1]-b[1]).map(x=>x[0]);
+ const nb=L.filter(x=>x.l==='b').length,i=L.indexOf(it),isB=it.l==='b';
+ if(op==='front'){L.splice(i,1);L.push(it);it.l='f'}
+ else if(op==='back'){L.splice(i,1);L.unshift(it);it.l='b'}
+ else if(op==='up'){if(isB&&i===nb-1)it.l='f';else if(i<L.length-1)[L[i],L[i+1]]=[L[i+1],L[i]]}
+ else if(op==='down'){if(!isB&&i===nb)it.l='b';else if(i>0)[L[i],L[i-1]]=[L[i-1],L[i]]}
+ L.forEach((x,k)=>x.z=k);paintAll(pp,D);selectDeco(pp,it.id)}
+[['dkFront','front'],['dkUp','up'],['dkDown','down'],['dkBack','back']].forEach(a=>$(a[0]).onclick=()=>layerMove(a[1]));
 $('dkLayer').onclick=()=>{const pp=curPP(),D=curD(),it=curIt();if(!it)return;freeze(pp,D);it.l=it.l==='f'?'b':'f';paintAll(pp,D);selectDeco(pp,it.id)};
 $('dkAuto').onclick=()=>{const pp=curPP();if(!pp)return;if(!confirm('Is page ke decor ki saari manual settings hat jayengi. Auto-arrange karein?'))return;delete DECO[pp.dataset.ctx];selDeco=null;render()};
 /* ---- drag to move / drag corner handle to resize ---- */
 const pvEl=$('pv');
+/* decor hidden under a text block: click on the text block's empty part (or Alt + click) picks the image below */
+function overGlyph(t,x,y){
+ const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(x>=q.left-2&&x<=q.right+2&&y>=q.top-2&&y<=q.bottom+2)return true}
+ return document.elementsFromPoint(x,y).some(n=>t.contains(n)&&!n.closest('.dki')&&(n.classList.contains('et')||/^(svg|path|use|img|canvas)$/i.test(n.tagName)))}
+function deepDeco(e){
+ const hs=document.elementsFromPoint(e.clientX,e.clientY),id=hs.findIndex(n=>n.closest&&n.closest('.dki'));if(id<0)return null;
+ const d=hs[id].closest('.dki'),it=hs.findIndex(n=>n.classList&&n.classList.contains('editable-item'));
+ if(it<0||id<it||e.altKey)return d;
+ return overGlyph(hs[it],e.clientX,e.clientY)?null:d}
 pvEl.addEventListener('pointerdown',e=>{
- const el=e.target.closest('.dki');
+ let el=e.target.closest('.dki');if(!el){const dd=deepDeco(e);if(dd)el=dd}
  if(!el){if(selDeco&&!e.target.closest('.editable-item'))selectDeco(null,null);return}
  if(e.button)return;e.preventDefault();
  const pp=el.closest('.pp'),D=DECO[pp.dataset.ctx],it=D&&D.items.find(x=>x.id===el.dataset.id);if(!it)return;
@@ -442,10 +488,10 @@ function render(){
  const fhv=tv('fh'),nmv=tv('nm'),m2=L.m2,bt=v('bt')?T(v('bt')):BL;
  const pr2=g=>{const q=g?'g':'b';return `<div class="po">${S.lang==='gu'?`${P[q+'v']} ${P[q+'f']}${L.fo} ${P.and} ${P[q+'m']}${g?L.so:L.do}`:`${g?L.so:L.do} ${P[q+'f']} ${P.and} ${P[q+'m']}${P[q+'v']?', '+P[q+'v']:''}`}</div>`},nb=g=>`<div class="nm big">${L.pre[g?0:1]?`<small>${L.pre[g?0:1]}</small> `:''}<span class="foil">${P[g?'g':'b']}</span></div>`;
  const pair2=`<div class="pair" style="gap:.8em">${[f,1-f].map((g,i)=>`<div>${pr2(g)}${nb(g)}</div>`).join(`<div class="amp wlc">${L.wl}</div>`)}</div>`;
- const inv2=`<div class="msg" style="font-size:1.16em">${L.dear?`<b class="dr">${L.dear}</b> ${v('guest')?`<u>${T(v('guest'))}</u>`:'<i class="bl w"></i>'}<br>`:''}${L.m1}</div>${pair2}<div style="height:.8em"></div><div class="msg" style="font-size:1.16em">${m2}</div>`;
+ const inv2=`<div class="msg" style="font-size:1.28em">${L.dear?`<b class="dr">${L.dear}</b> ${v('guest')?`<u>${T(v('guest'))}</u>`:'<i class="bl w"></i>'}<br>`:''}${L.m1}</div>${pair2}<div style="height:.8em"></div><div class="msg" style="font-size:1.28em">${m2}</div>`;
  const dt=`<div class="dt"><b>${L.wd}:</b> ${dgt(L.wdv)} &nbsp;•&nbsp; <b>${L.bh}:</b> <small>${dgt(L.bhd)}</small> ${bt}<br><b>${L.venue}:</b> ${L.venv}<br><b>${L.mob}</b> ${L.num} &nbsp;•&nbsp; <b>${L.host}:</b> ${fhv}</div>`;
  const cr='<div class="cr">Designed by Darshan Nakum</div>',gan=`<div class="gan">${L.gan}</div>`,ti=`<div class="ti foil">${L.inv}</div>`;
- const names=`<div class="nm big"><span class="foil">${P[f?'g':'b']}</span> <span class="amp">${L.amp}</span> <span class="foil">${P[f?'b':'g']}</span></div>`,d1=`<div class="dt"><b>${dgt(L.wdv)}</b></div><div class="dt" style="font-size:1.12em;line-height:1.5">${L.venv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.nim}:</b> ${nmv}</div>`;
+ const names=`<div class="nm big"><span class="foil">${P[f?'g':'b']}</span> <span class="amp">${L.amp}</span> <span class="foil">${P[f?'b':'g']}</span></div>`,d1=`<div class="dt"><b>${dgt(L.wdv)}</b></div><div class="dt" style="font-size:1.25em;line-height:1.5">${L.venv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.nim}:</b> ${nmv}</div>`;
  const dearL=`<b class="dr">${L.dear}</b> ${v('guest')?`<u>${T(v('guest'))}</u>`:'<i class="bl w"></i>'}`;
  const pn=(h,x,sty,pst)=>`<div class="pn" style="${pst||''}"><i class="sc"></i><i class="sc b"></i>${x||''}<div class="in" style="${sty||''}">${h}</div></div>`;
  const fr=(h,o={})=>{
@@ -475,7 +521,7 @@ function render(){
   pages=[fr(cv,{cv:1,hm:hm2(28),x:deco,sty:'top:17em;bottom:5.8em;justify-content:space-around;gap:.35em',gn:k!=='B'&&k!=='C'}),
    fr(`${ti}${inv2}<div style="height:1.2em;flex:none"></div>`,{gn:1}),
    fr(`<div style="height:${k==='A'?1.5:5}em;flex:none"></div><div class="${nr}" style="display:contents">${hr(L.prog)}</div><div class="tl${nr}" style="width:100%">${evs}</div>${hr(L.vn)}<div class="dt"><b>${L.wd}:</b> ${dgt(L.wdv)}<br><b>${L.bh}:</b> ${dgt(L.bhd)} ${bt}<br><b>${L.venue}:</b> ${L.venv}<br><b>${L.mob}</b> ${L.num}<br><b>${L.host}:</b> ${fhv}</div>`.replace('<div class="tl'+nr+'"','<div class="tl'+nr+'"')),
-   fr(`<div style="height:${k==='A'?.4:3.4}em;flex:none"></div>${hr(L.fam)}<div class="dr" style="font-size:1.4em;margin-top:-.4em">${fhv}</div><div style="display:grid;gap:.35em;width:86%;font-size:1.2em;line-height:1.4">${pl('fam')}</div><div style="display:flex;gap:2em;width:100%;line-height:1.4"><div style="flex:2"><div class="dr" style="font-size:1.4em">${L.ms}</div><div style="display:grid;gap:.3em;font-size:1.1em">${pl('ms')}</div></div><div style="flex:1"><div class="dr" style="font-size:1.4em">${L.ds}</div><div style="display:grid;font-size:1.16em">${pl('ds')}</div></div></div><div class="msg" style="font-size:1.07em;line-height:1.5"><b class="dr">${L.th}</b><br>${tx}<br><b>${tnm}</b></div>`)];
+   fr(`<div style="height:${k==='A'?.4:3.4}em;flex:none"></div>${hr(L.fam)}<div class="dr" style="font-size:1.4em;margin-top:-.4em">${fhv}</div><div style="display:grid;gap:.35em;width:86%;font-size:1.34em;line-height:1.4">${pl('fam')}</div><div style="display:flex;gap:2em;width:100%;line-height:1.4"><div style="flex:2"><div class="dr" style="font-size:1.4em">${L.ms}</div><div style="display:grid;gap:.3em;font-size:1.24em">${pl('ms')}</div></div><div style="flex:1"><div class="dr" style="font-size:1.4em">${L.ds}</div><div style="display:grid;font-size:1.28em">${pl('ds')}</div></div></div><div class="msg" style="font-size:1.2em;line-height:1.5"><b class="dr">${L.th}</b><br>${tx}<br><b>${tnm}</b></div>`)];
   if(S.pg>3)S.pg=0}
  $('pv').innerHTML=pages.map((h,i)=>`<div class="pw${i===S.pg?'':' hid'}"><article class="pp ${S.lang}${(k==='D'||k==='E')?' plain':''}" style="${st}">${h.replace('<div class="in"','<div class="kb" style="position:absolute;'+KI[k]+';overflow:hidden;pointer-events:none"></div><div class="in"')}<div class="dkf"></div></article></div>`).join('');
  eachPage(fit1);eachPage(decorPage);setupElementEditing();refreshDecoUI();
@@ -502,6 +548,7 @@ function setupElementEditing(){
     if(state.z)el.style.zIndex=state.z;
     el.addEventListener('pointerdown',e=>{
      if(el.isContentEditable)return;
+     deepFlag=false;if(deepDeco(e)){deepFlag=true;return}
      e.preventDefault();selectElement(el);
      const rect=el.getBoundingClientRect(),pageRect=page.getBoundingClientRect(),U=pageRect.width*.0125;
      dragState={el,key,page,guideV,guideH,startX:e.clientX,startY:e.clientY,baseX:state.x*U,baseY:state.y*U,U,
@@ -536,7 +583,7 @@ function setupElementEditing(){
     });
     const endDrag=()=>{if(dragState?.el===el){dragState.guideV.classList.remove('on');dragState.guideH.classList.remove('on');dragState=null}};
     el.addEventListener('pointerup',endDrag);el.addEventListener('pointercancel',endDrag);
-    el.addEventListener('click',e=>{e.stopPropagation();selectElement(el)});
+    el.addEventListener('click',e=>{e.stopPropagation();if(deepFlag){deepFlag=false;return}selectElement(el)});
     el.addEventListener('dblclick',e=>{e.stopPropagation();beginTextEdit(el)});
    });
   });
@@ -590,8 +637,81 @@ $('zm').onclick=()=>{const z=$('pv').classList.toggle('z');$('zm').textContent=z
 $('rs2').onclick=()=>{PL=null;swapDef();render()};
 $('sw').onclick=()=>{S.swap=!S.swap;render()};
 document.querySelector('.panel').addEventListener('input',e=>{if(e.target.closest('#elementEditor,.nosave'))return;render()});
-$('pr').onclick=async()=>{const b=$('pr'),o=b.textContent;b.textContent='Preparing…';try{await document.fonts.ready}catch(e){}
- for(let i=0;i<40&&pend;i++)await new Promise(r=>setTimeout(r,150));render();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));b.textContent=o;window.print()};
+/* ===== PDF engine: clean hidden document, A4 landscape, vector pattern (no seams) ===== */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const FONT_HREF=(document.querySelector('link[href*="fonts.googleapis"]')||{}).href||'';
+const LAT_G=(()=>{const W=80,H=56.5657,T=1.131;let l='',d='';
+ for(let k=-Math.ceil(H/T);k<=Math.ceil(W/T);k++)l+=`M${(k*T).toFixed(3)} 0l${H} ${H}`;
+ for(let k=0;k<=Math.ceil((W+H)/T);k++)l+=`M${(k*T).toFixed(3)} 0l${-H} ${H}`;
+ for(let i=0;i*T<W;i++)for(let j=0;j*T<H;j++)d+=`M${((i+.5)*T).toFixed(3)} ${((j+.5)*T).toFixed(3)}h.01`;
+ return `<g id="latp"><path d="${l}" stroke="currentColor" stroke-width=".07" fill="none"/><path d="${d}" stroke="currentColor" stroke-width=".36" stroke-linecap="round" fill="none"/></g>`})();
+const PRINT_CSS=`@page{size:297mm 210mm;margin:0}
+html,body{margin:0!important;padding:0!important;background:#fff!important;width:297mm!important;height:auto!important;overflow:visible!important}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.pw,.pw.hid{display:block!important;position:relative!important;width:297mm!important;height:209.9mm!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;break-after:page;page-break-after:always;break-inside:avoid;container-type:inline-size}
+.pw:last-child{break-after:auto;page-break-after:auto}
+.pp{width:297mm!important;height:210mm!important;aspect-ratio:auto!important;box-shadow:none!important;background:var(--pat)!important}
+.pp.plain{background:var(--pn)!important}
+.pn{box-shadow:none!important}.ar{filter:none!important}
+.foil{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--g1)!important;-webkit-text-fill-color:var(--g1)!important}
+.editable-item,.dki{outline:0!important;cursor:auto!important;filter:none!important}`;
+function snapPages(){
+ return[...$('pv').querySelectorAll('.pw')].map(pw=>{
+  const c=pw.cloneNode(true);c.className='pw';c.removeAttribute('style');
+  c.querySelectorAll('.snap-guide,.dk-h').forEach(n=>n.remove());
+  c.querySelectorAll('.is-selected,.is-sel').forEach(n=>n.classList.remove('is-selected','is-sel'));
+  c.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
+  const pp=c.querySelector('.pp');
+  if(pp){pp.style.removeProperty('--tile');if(!pp.classList.contains('plain'))pp.insertAdjacentHTML('afterbegin','<svg class="lat" viewBox="0 0 80 56.5657" preserveAspectRatio="none"><use href="#latp" style="color:var(--pl)"/></svg>')}
+  return c})}
+function postPrint(d,w){
+ d.querySelectorAll('.sc').forEach(s=>{if(s.dataset.v)return;const em=parseFloat(w.getComputedStyle(s).fontSize)||10,wd=s.offsetWidth/em;if(!wd)return;
+  let p='';for(let i=0;i<Math.ceil(wd/1.7);i++)p+=`M${(i*1.7).toFixed(2)} 1.7a.85 .85 0 0 1 1.7 0z`;
+  s.dataset.v=1;s.style.background='none';s.innerHTML=`<svg viewBox="0 0 ${wd.toFixed(3)} 1.7" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:hidden"><path d="${p}" style="fill:var(--pn)"/></svg>`});
+ d.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children].forEach(c=>c.style.zoom='');while(n.scrollHeight>n.clientHeight+1&&f>.66){f-=.03;[...n.children].forEach(c=>c.style.zoom=f)}})}
+async function sendToPrinter(nodes,title){
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n'),defs=document.querySelector('svg[width="0"]').outerHTML;
+ const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+(FONT_HREF?'<link rel="stylesheet" href="'+FONT_HREF+'">':'')+'<style>'+css+'\n'+PRINT_CSS+'</style></head><body>'+defs+'<svg width="0" height="0" style="position:absolute"><defs>'+LAT_G+'</defs></svg>'+nodes.map(n=>n.outerHTML).join('')+'</body></html>';
+ const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-10000px;top:0;width:1123px;height:794px;border:0';
+ document.body.appendChild(f);
+ await new Promise(r=>{f.onload=r;f.srcdoc=html;setTimeout(r,8000)});
+ const w=f.contentWindow,d=w.document;
+ try{await d.fonts.ready}catch(e){}
+ postPrint(d,w);
+ for(let i=0;i<14;i++){await sleep(150);if(d.fonts.status==='loaded'&&i>=1)break}
+ postPrint(d,w);await sleep(150);
+ const old=document.title;document.title=title;
+ const done=()=>{document.title=old;setTimeout(()=>f.remove(),800)};
+ w.addEventListener('afterprint',done);setTimeout(()=>{if(f.isConnected)done()},600000);
+ w.focus();w.print()}
+async function settle(){for(let i=0;i<60&&pend;i++)await sleep(150);try{await document.fonts.ready}catch(e){}render();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}
+let printing=false;
+async function printCurrent(){
+ if(printing)return;printing=true;const bs=[$('pr'),$('pr2')],o=bs.map(b=>b.textContent);bs.forEach(b=>b.textContent='Preparing…');
+ try{await settle();await sendToPrinter(snapPages(),'Wedding Invitation')}
+ catch(e){alert('PDF taiyar nahi ho paya: '+e.message)}
+ bs.forEach((b,i)=>b.textContent=o[i]);printing=false}
+$('pr').onclick=$('pr2').onclick=printCurrent;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='p'){e.preventDefault();printCurrent()}});
+/* bulk: one copy per name */
+try{$('bulkNames').value=localStorage.getItem('dn-bulk-names')||''}catch(e){}
+$('bulkNames').addEventListener('input',()=>{try{localStorage.setItem('dn-bulk-names',$('bulkNames').value)}catch(e){}});
+$('bulkGo').onclick=async()=>{
+ if(printing)return;
+ const names=$('bulkNames').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!names.length){alert('Pehle naam daalein – ek line mein ek naam.');return}
+ printing=true;const btn=$('bulkGo'),o=btn.textContent,st=$('bulkSt'),keep=$('guest').value;btn.disabled=true;
+ try{
+  const sets=[];
+  for(let i=0;i<names.length;i++){st.textContent='Ban raha hai '+(i+1)+'/'+names.length+' – '+names[i];btn.textContent='⏳ '+(i+1)+'/'+names.length;$('guest').value=names[i];await settle();sets.push(snapPages())}
+  $('guest').value=keep;await settle();
+  let idx=sets[0].map((_,p)=>p);
+  if($('bulkOnly').checked){const df=idx.filter(p=>sets.some(x=>x[p].innerHTML!==sets[0][p].innerHTML));if(df.length)idx=df}
+  const out=[];sets.forEach(x=>idx.forEach(p=>out.push(x[p])));
+  st.textContent=names.length+' naam · '+out.length+' page – print window mein Save as PDF chunein.';
+  await sendToPrinter(out,'Invitations ('+names.length+' guests)');
+ }catch(e){alert('Bulk PDF nahi ban paya: '+e.message)}
+ finally{$('guest').value=keep;render();btn.disabled=false;btn.textContent=o;printing=false}};
 $('rs').onclick=()=>{['guest','bt'].forEach(i=>$(i).value='');render()};
 /* ===== Save / restore / reset / backup ===== */
 const SKEY='dn-wedding-studio:v1';
