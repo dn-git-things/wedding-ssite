@@ -149,13 +149,13 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
 .elat{position:absolute;left:0;top:0;width:100%;height:100%}
 .epn{position:absolute;inset:3.2em;background:var(--pn);border-radius:1.2em}
 .epn .eb{position:absolute;inset:.9em;border:.16em dashed var(--g1);border-radius:.7em;opacity:.85;pointer-events:none}
-.ecn{position:absolute;width:4.6em;height:4.6em;color:var(--g1);opacity:.9}
-.eic{position:absolute;inset:2.6em 3.6em}
-.efit{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:1em}
+.ecn{position:absolute;width:3.8em;height:3.8em;color:var(--g1);opacity:.9}
+.eic{position:absolute;inset:2.8em 5.2em 5em}
+.efit{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:1.7em}
 .erA{display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:start;gap:1em;flex:none}
 .eg{display:flex;flex-direction:column;align-items:center}
 .eg small{font-size:1.2em;font-weight:700;color:var(--hd);line-height:1.25;margin-top:.3em}
-.e-c{display:flex;flex-direction:column;align-items:center;gap:.2em}
+.e-c{display:flex;flex-direction:column;align-items:center;gap:.7em}.e-c .e-t{margin-bottom:0;padding-bottom:.25em}
 .e-t{font:400 6.4em/1.1 'Great Vibes','Noto Serif Gujarati',cursive}
 .ep.gu .e-t{font:700 4.6em/1.25 'Noto Serif Gujarati',serif}
 .e-n{font:700 3.2em/1.2 'Playfair Display','Noto Serif Gujarati',serif;color:var(--hd)}
@@ -163,17 +163,17 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
 .e-amp{font:1.1em/1 'Great Vibes',cursive;color:var(--hd);margin:0 .15em}
 .e-c .hr{width:96%}.e-c .hr b{font-size:1.9em;white-space:nowrap}
 .erB{display:grid;grid-template-columns:1fr 64% 1fr;align-items:center;justify-items:center;flex:1 0 auto;gap:1em}
-.e-to{width:100%;border:.3em solid var(--hd);border-radius:1.3em;padding:.7em 2em .9em;text-align:left}
+.e-to{color:var(--ink);width:100%;border:.3em solid var(--hd);border-radius:1.3em;padding:.7em 2em .9em;text-align:left}
 .e-to .tt{font:700 2em/1.15 'Playfair Display',serif;color:var(--hd)}
-.e-ln{font-size:1.85em;line-height:1.5;min-height:1.5em;border-bottom:.07em solid var(--g1);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.e-ln{font-size:1.85em;line-height:1.5;min-height:1.5em;border-bottom:.07em solid var(--g1);color:inherit;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .e-ln u{text-decoration:none;font-weight:700}
 .e-stamp{width:10em;height:11.5em;border:.2em dashed var(--g1);border-radius:.4em;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.8em .3em;font-size:1em;color:var(--hd)}
 .e-stamp b{font:700 1.15em 'DM Sans',sans-serif;letter-spacing:.12em}.e-stamp span{opacity:.7;font-size:1.2em}
-.erC{display:grid;grid-template-columns:1.3fr 1fr;gap:2em;align-items:end;flex:none}
+.erC{display:grid;grid-template-columns:1.3fr 1fr;gap:2.4em;align-items:end;flex:none;padding-top:3.2em}
 .e-nm{position:relative;border:.28em solid var(--hd);border-radius:.8em;padding:2.4em 1.6em .9em;text-align:center}
 .e-nm .pill{position:absolute;left:50%;top:-1.9em;transform:translateX(-50%);background:var(--hd);color:var(--pn);font:700 2em/1 'Noto Serif Gujarati','DM Sans',sans-serif;padding:.45em 1.6em;border-radius:2em;white-space:nowrap}
 .e-nm .n1{font-weight:700;font-size:2em;line-height:1.3;color:var(--hd)}
-.e-nm .n2{font-size:1.5em;line-height:1.4}.e-nm .n3{font-size:1.6em;line-height:1.5;margin-top:.15em}
+.e-nm .n2{font-size:1.5em;line-height:1.4;text-align:center}.e-nm .n2 b{color:var(--hd)}.e-nm .n3{font-size:1.6em;line-height:1.5;margin-top:.15em}
 .e-bar{display:flex;align-items:flex-end;justify-content:center;gap:.4em;padding-bottom:.4em}
 .e-bar svg{display:block}
 #envBlock .row .ch{padding:7px 9px;font-size:12px}
@@ -231,7 +231,7 @@ symbol{overflow:visible}.kfl,.kf{overflow:visible}
 <h2 style="margin-top:10px">PDF export</h2>
 <div class="row" id="envIncc"><button class="ch on" data-v="1">Cover + Kankotri</button><button class="ch" data-v="0">Sirf Kankotri</button></div>
 <div class="row" style="margin-top:6px"><button class="sec" id="envPdf" type="button" style="flex:1">✉ Sirf cover PDF</button></div>
-<p class="hint">Cover PDF ka page-size exact envelope size hota hai (A4 se alag). Print me <b>Scale 100%</b> rakhein. Bulk me naam ke baad <b>|</b> laga kar address likho: <i>Ramesh Mehta | Rajkot ; Gujarat</i> (lines <b>;</b> se alag).</p></div>
+<p class="hint"><b>Cover ke kisi bhi block par click</b> karke drag / size / colour / text edit karo (upar “Selected element” panel; Ctrl + drag = snap). Cover PDF ka page-size exact envelope size hota hai (A4 se alag). Print me <b>Scale 100%</b> rakhein. Bulk me naam ke baad <b>|</b> laga kar address likho: <i>Ramesh Mehta | Rajkot ; Gujarat</i> (lines <b>;</b> se alag).</p></div>
 <div class="blk"><details><summary>All card texts <em style="text-transform:none;letter-spacing:0">(har line edit karo)</em></summary><p class="hint">Heading, message, date, venue, mobile, labels – sab yahan se badlo. Language badalne par default text auto badal jayega. <b>{mv}</b> = upar ka મહા/વદ box.</p><div class="g2" id="xt" style="margin-top:8px"></div><button class="sec" id="rs2" type="button" style="margin-top:8px;width:100%">↺ Reset all texts to default</button></details></div>
 <div id="elementEditor" aria-label="Selected element editor">
  <div class="ee-head"><b>✥ Selected element</b><span id="selectedName" class="hint">Preview mein kisi text/block par click karein</span></div>
@@ -537,7 +537,7 @@ document.addEventListener('keydown',e=>{
 
 /* ===== v8: Envelope / Cover (theme-synced, size-fit, PDF + bulk) ===== */
 const CARD={a4:[297,210],a5:[210,148.5]},ENVP={c4:[324,229],c5:[229,162],sq:[240,240]};
-const EL={gu:{nv:'નિવાસ સ્થાન',stamp:'ટિકિટ',to:'To,'},en:{nv:'Residence',stamp:'Stamp',to:'To,'}};
+const EL={gu:{nv:'નિમંત્રક નિવાસ સ્થાન',sh:'શ્રી',stamp:'ટિકિટ',to:'To,'},en:{nv:'Host Residence',sh:'Shri',stamp:'Stamp',to:'To,'}};
 document.querySelector('defs').insertAdjacentHTML('beforeend','<symbol id="kal" viewBox="0 0 60 66"><ellipse class="b" cx="30" cy="12" rx="8" ry="10"/><path class="c" d="M30 23C20 21 12 15 7 6C18 6 26 12 30 23z"/><path class="c" d="M30 23C40 21 48 15 53 6C42 6 34 12 30 23z"/><path class="c" d="M30 23C27 15 27 9 30 3C33 9 33 15 30 23z" opacity=".7"/><rect class="b" x="14" y="26" width="32" height="7" rx="3.5"/><path class="a" d="M17 34C10 43 14 57 24 63H36C46 57 50 43 43 34Z"/><path d="M19 45H41M21 52H39" style="stroke:var(--pn);stroke-width:1.2;fill:none"/><circle class="b" cx="30" cy="40" r="3"/></symbol>');
 const fitOne=n=>{n.style.fontSize='';let f=1;while(n.scrollHeight>n.clientHeight+1&&f>.55){f-=.04;n.style.fontSize=f.toFixed(2)+'em'}};
 function envDims(){
@@ -552,28 +552,29 @@ function envHTML(){
  const nmv=g=>`${pre(g)}<span class="foil">${P[g?'g':'b']}</span>`;
  const guest=v('guest')?T(v('guest')):'';
  const al=v('gaddr').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>T(x));
- let lines=guest?[`${L.dear?`<b class="dr">${L.dear}</b> `:''}<u>${guest}</u>`].concat(al.slice(0,3)):al.slice(0,4);
+ const hasSh=/^\s*(શ્રી|શ્રીમતી|shri|shree|mr|mrs|smt)\b/i.test(v('guest'));
+ let lines=guest?[`${hasSh?'':`<b class="dr">${E.sh}</b> `}<u>${guest}</u>`].concat(al.slice(0,3)):al.slice(0,4);
  while(lines.length<4)lines.push('');
  const nim=tv('nm'),nvs=tv('nvas');
- const corners=['top:1.1em;left:1.1em','top:1.1em;right:1.1em;transform:scaleX(-1)','bottom:1.1em;left:1.1em;transform:scaleY(-1)','bottom:1.1em;right:1.1em;transform:scale(-1)'].map(s=>ic('ps','ecn',s)).join('');
+ const corners=['top:.9em;left:.9em','top:.9em;right:.9em;transform:scaleX(-1)','bottom:.9em;left:.9em;transform:scaleY(-1)','bottom:.9em;right:.9em;transform:scale(-1)'].map(s=>ic('ps','ecn',s)).join('');
  const ele=(m)=>`<svg style="width:12em;height:8.5em;${m?'transform:scaleX(-1)':''}"><use href="#el" width="100%" height="100%"/></svg>`;
  return `<div class="ew" style="--W:${w}mm;--H:${h}mm;--pat:${t[1]};--pl:${t[2]};--pn:${t[3]};--ink:${t[4]};--hd:${t[5]};--g1:${t[6]};--g2:${t[7]};--ac:${t[8]};--tt:${t[9]}"><article class="ep ${S.lang}" style="aspect-ratio:${w}/${h}">
 <svg class="elat" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="color:var(--pl)"><defs><pattern id="epat" width="1.3" height="1.3" patternUnits="userSpaceOnUse"><path d="M0 0L1.3 1.3M1.3 0L0 1.3" stroke="currentColor" stroke-width=".08" fill="none"/><circle cx=".65" cy=".65" r=".2" fill="currentColor"/></pattern></defs><rect width="100" height="${H}" fill="url(#epat)"/></svg>
 <div class="epn"><i class="eb"></i>${corners}
 <div class="eic"><div class="efit">
  <div class="erA">
-  <div class="eg">${gnI(12)}<small>${L.gan||''}</small></div>
-  <div class="e-c">${ic('kal','','width:4.2em;height:4.6em;flex:none')}<div class="e-t foil">${tv('etitle')}</div><div class="e-n">${nmv(f)} <span class="e-amp">${L.amp}</span> ${nmv(1-f)}</div>${hr(dgt(L.wdv))}</div>
-  <div class="eg">${maI(12)}<small>${L.ma||''}</small></div>
+  <div class="eg eitem">${gnI(12)}<small>${L.gan||''}</small></div>
+  <div class="e-c"><div class="eitem">${ic('kal','','width:4.2em;height:4.6em;display:block')}</div><div class="e-t foil eitem">${tv('etitle')}</div><div class="e-n eitem">${nmv(f)} <span class="e-amp">${L.amp}</span> ${nmv(1-f)}</div><div class="eitem" style="width:100%">${hr(dgt(L.wdv))}</div></div>
+  <div class="eg eitem">${maI(12)}<small>${L.ma||''}</small></div>
  </div>
  <div class="erB">
-  ${fw('width:9em;height:9em;opacity:.92')}
-  <div class="e-to"><div class="tt">${E.to}</div>${lines.map(x=>`<div class="e-ln">${x||'&nbsp;'}</div>`).join('')}</div>
-  <div class="e-stamp"><b>BOOK-POST</b><span>${E.stamp}</span></div>
+  <div class="eitem">${fw('display:block;width:9em;height:9em;opacity:.92')}</div>
+  <div class="e-to eitem"><div class="tt">${E.to}</div>${lines.map(x=>`<div class="e-ln">${x||'&nbsp;'}</div>`).join('')}</div>
+  <div class="eitem">${fw('display:block;width:9em;height:9em;opacity:.92')}</div>
  </div>
  <div class="erC">
-  <div class="e-nm"><div class="pill">${L.nim}</div><div class="n1">${nim}</div>${nvs?`<div class="n2">${nvs}</div>`:''}<div class="n3"><b>${L.mob}</b> ${L.num}</div></div>
-  <div class="e-bar">${ele(0)}${ic('fw','','width:6.5em;height:6.5em;flex:none;margin-bottom:.6em')}${ele(1)}</div>
+  <div class="e-nm eitem"><div class="pill">${L.nim}</div><div class="n1">${nim}</div>${nvs?`<div class="n2"><b>${E.nv}:</b> ${nvs}</div>`:''}<div class="n3"><b>${L.mob}</b> ${L.num}</div></div>
+  <div class="e-bar eitem">${ele(0)}${ic('fw','','width:6.5em;height:6.5em;flex:none;margin-bottom:.6em')}${ele(1)}</div>
  </div>
 </div></div></div></article></div>`}
 function renderEnv(){
@@ -585,8 +586,44 @@ function renderEnv(){
  $('envW').disabled=$('envH').disabled=S.envSz!=='custom';
  $('envDim').textContent=w+'×'+h+' mm';
  $('envFit').innerHTML=`Kankotri <b>${c[0]}×${c[1]} mm</b> → Envelope <b>${w}×${h} mm</b> · side ${sd.toFixed(1)} mm, upar-neeche ${tp.toFixed(1)} mm — `+(ok?'<b style="color:#1b7a3a">✓ fit ho jayegi</b>':'<b style="color:#b3261e">✗ envelope chhota hai, size badhao</b>');
- box.querySelectorAll('.efit').forEach(fitOne)}
-const snapEnv=()=>{const e=$('envPv').querySelector('.ew');return e?e.cloneNode(true):null};
+ box.querySelectorAll('.efit').forEach(n=>{fitOne(n);n.dataset.fit=1});setupEnvEditing()}
+const snapEnv=()=>{const e=$('envPv').querySelector('.ew');if(!e)return null;const c=e.cloneNode(true);
+ c.querySelectorAll('.snap-guide').forEach(n=>n.remove());c.querySelectorAll('.is-selected').forEach(n=>n.classList.remove('is-selected'));c.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));return c};
+let lastEnvKey=null;
+function selectEnv(el){selectElement(el);lastEnvKey=el.dataset.elementKey;$('selectedName').textContent='Envelope · block '+(+lastEnvKey.split(':')[1]+1)}
+function setupEnvEditing(){
+ const ep=$('envPv').querySelector('.ep');if(!ep)return;
+ const gv=document.createElement('i'),gh=document.createElement('i');gv.className='snap-guide v';gh.className='snap-guide h';ep.append(gv,gh);
+ let ds=null;
+ ep.querySelectorAll('.eitem').forEach((el,index)=>{
+  const key='e:'+index,st=elementState[key]||(elementState[key]={x:0,y:0,scale:1,color:'',html:null,hidden:false,z:0});
+  el.classList.add('editable-item');el.dataset.elementKey=key;
+  const fresh=el.innerHTML;if(st.html!==null){if(st.src===fresh)el.innerHTML=st.html;else st.html=null}st.cur=fresh;
+  trf(el,st);el.style.transformOrigin='center center';
+  if(st.color)el.style.color=st.color;if(st.hidden)el.style.display='none';if(st.z)el.style.zIndex=st.z;
+  el.addEventListener('pointerdown',e=>{
+   if(el.isContentEditable)return;e.preventDefault();selectEnv(el);
+   const r=el.getBoundingClientRect(),pr=ep.getBoundingClientRect();
+   ds={el,bx:st.x*pr.width*.0125,by:st.y*pr.width*.0125,U:pr.width*.0125,sx:e.clientX,sy:e.clientY,r,pr};el.setPointerCapture?.(e.pointerId)});
+  el.addEventListener('pointermove',e=>{
+   if(!ds||ds.el!==el)return;let nx=ds.bx+e.clientX-ds.sx,ny=ds.by+e.clientY-ds.sy;
+   gv.classList.remove('on');gh.classList.remove('on');
+   if(e.ctrlKey||e.metaKey){
+    const r=ds.r,pr=ds.pr,ox=nx-ds.bx,oy=ny-ds.by,xs=[pr.left+pr.width/2,pr.left,pr.right],ys=[pr.top+pr.height/2,pr.top,pr.bottom];
+    ep.querySelectorAll('.eitem').forEach(n=>{if(n===el||n.style.display==='none')return;const q=n.getBoundingClientRect();xs.push(q.left+q.width/2,q.left,q.right);ys.push(q.top+q.height/2,q.top,q.bottom)});
+    const mx=[r.left+ox+r.width/2,r.left+ox,r.right+ox],my=[r.top+oy+r.height/2,r.top+oy,r.bottom+oy];let bx=null,by=null;
+    mx.forEach(m=>xs.forEach(t=>{const d=t-m;if(Math.abs(d)<10&&(!bx||Math.abs(d)<Math.abs(bx.d)))bx={d,t}}));
+    my.forEach(m=>ys.forEach(t=>{const d=t-m;if(Math.abs(d)<10&&(!by||Math.abs(d)<Math.abs(by.d)))by={d,t}}));
+    if(bx){nx+=bx.d;gv.style.left=(bx.t-pr.left)+'px';gv.classList.add('on')}
+    if(by){ny+=by.d;gh.style.top=(by.t-pr.top)+'px';gh.classList.add('on')}}
+   st.x=nx/ds.U;st.y=ny/ds.U;trf(el,st)});
+  const end=()=>{if(ds&&ds.el===el){gv.classList.remove('on');gh.classList.remove('on');ds=null}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{e.stopPropagation();selectEnv(el)});
+  el.addEventListener('dblclick',e=>{e.stopPropagation();beginTextEdit(el)});
+ });
+ if(S.env&&lastEnvKey){const n=ep.querySelector('[data-element-key="'+lastEnvKey+'"]');if(n)selectEnv(n)}}
+
 const wantEnv=()=>S.envInc!=='0'||$('envOnly').checked;
 const envPageCss=()=>{const d=envDims();return '@page env{size:'+d.w+'mm '+d.h+'mm;margin:0}'};
 function render(){
@@ -739,7 +776,7 @@ function tpl(){
  $('lyn').textContent=LY[S.type][S.ly][1];$('cln').textContent=t[0];$('bkw').style.display=S.type==='one'?'none':'';['wl','nim','time','prog','vn','fam','ms','ds','th'].forEach(k=>{const e=$('x_'+k);if(e)e.closest('label').style.display=S.type==='one'?'none':''})}
 $('tg').onclick=e=>{const b=e.target.closest('.tp');if(b){S.ly=+b.dataset.i;tpl();render()}};
 $('cg').onclick=e=>{const b=e.target.closest('.cp');if(b){S.col=+b.dataset.i;tpl();render()}};
-$('pgs').onclick=e=>{const b=e.target.closest('.ch');if(!b)return;if(b.dataset.env){S.env=!S.env;render();return}S.env=false;S.pg=+b.dataset.i;render()};
+$('pgs').onclick=e=>{const b=e.target.closest('.ch');if(!b)return;if(selectedElement){selectedElement.classList.remove('is-selected');selectedElement=null}lastEnvKey=null;if(b.dataset.env){S.env=!S.env;render();return}S.env=false;S.pg=+b.dataset.i;render()};
 const seg=(id,k,fn)=>$(id).onclick=e=>{const b=e.target.closest('.ch');if(!b)return;S[k]=b.dataset.v;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));fn&&fn()};
 seg('tc','type',()=>{S.ly=0;S.pg=0;tpl();render()});seg('lc','lang',()=>{swapDef();render()});
 seg('envSzc','envSz',()=>render());seg('cardFmtc','cardFmt',()=>render());seg('envIncc','envInc',()=>render());
@@ -781,7 +818,7 @@ function postPrint(d,w){
  d.querySelectorAll('.sc').forEach(s=>{if(s.dataset.v)return;const em=parseFloat(w.getComputedStyle(s).fontSize)||10,wd=s.offsetWidth/em;if(!wd)return;
   let p='';for(let i=0;i<Math.ceil(wd/1.7);i++)p+=`M${(i*1.7).toFixed(2)} 1.7a.85 .85 0 0 1 1.7 0z`;
   s.dataset.v=1;s.style.background='none';s.innerHTML=`<svg viewBox="0 0 ${wd.toFixed(3)} 1.7" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:hidden"><path d="${p}" style="fill:var(--pn)"/></svg>`});
- d.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children].forEach(c=>c.style.zoom='');while(n.scrollHeight>n.clientHeight+1&&f>.66){f-=.03;[...n.children].forEach(c=>c.style.zoom=f)}});d.querySelectorAll('.efit').forEach(fitOne)}
+ d.querySelectorAll('.in').forEach(n=>{let f=1;[...n.children].forEach(c=>c.style.zoom='');while(n.scrollHeight>n.clientHeight+1&&f>.66){f-=.03;[...n.children].forEach(c=>c.style.zoom=f)}});d.querySelectorAll('.efit:not([data-fit])').forEach(fitOne)}
 async function sendToPrinter(nodes,title,wait){
  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n'),defs=document.querySelector('svg[width="0"]').outerHTML;
  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+(FONT_HREF?'<link rel="stylesheet" href="'+FONT_HREF+'">':'')+'<style>'+css+'\n'+PRINT_CSS+'\n'+envPageCss()+'</style></head><body>'+defs+'<svg width="0" height="0" style="position:absolute"><defs>'+LAT_G+'</defs></svg>'+nodes.map(n=>n.outerHTML).join('')+'</body></html>';
